@@ -231,6 +231,30 @@ class Controleur extends ChangeNotifier {
         await cerveau.coupDuMoteur(executer: true);
       });
 
+  /// Pourquoi un coup ne peut pas être dicté maintenant (null : il peut l'être).
+  String? get refusDictee {
+    if (!partieEnCours) return 'Aucune partie en cours';
+    if (cerveau.terminee) return 'La partie est terminée';
+    if (!connecte) return 'Échiquier non connecté';
+    if (cerveau.enPause) return 'Partie en pause';
+    if (occupe) return 'Patientez, le robot travaille';
+    if (tourOrdinateur) return 'Ce n\'est pas votre tour';
+    if (cerveau.miseEnPlaceAFaire) return 'Placez d\'abord les pièces';
+    if (cerveau.casesEnEcart.isNotEmpty || cerveau.arriveeNonDetectee.isNotEmpty) {
+      return 'Plateau non conforme : ${{...cerveau.casesEnEcart, ...cerveau.arriveeNonDetectee}.join(', ')}';
+    }
+    return null;
+  }
+
+  /// Coup dicté : le robot déplace la pièce du joueur, puis l'ordinateur répond.
+  Future<bool> jouerDicte(CoupLegal coup) => essayer(() async {
+        final refus = refusDictee;
+        if (refus != null) throw StateError(refus);
+        if (!origineFaite) await _origine();
+        await cerveau.jouer(coup.san, executer: true);
+        _demanderMoteur();
+      });
+
   /// Pause : le chariot part en rangement, à côté des micro-interrupteurs.
   Future<void> pause() async {
     _moteurAttendu = false;
@@ -317,7 +341,12 @@ class Controleur extends ChangeNotifier {
     if (partieEnCours && !executeur.enCours) {
       _vibrer();
       _enregistrer();
-      if (_moteurAttendu && cerveau.synchronise && !cerveau.enPause && connecte && origineFaite) {
+      if (_moteurAttendu &&
+          cerveau.synchronise &&
+          cerveau.arriveeNonDetectee.isEmpty &&
+          !cerveau.enPause &&
+          connecte &&
+          origineFaite) {
         _moteurAttendu = false;
         scheduleMicrotask(cerveau.faireJouerMoteur);
       }

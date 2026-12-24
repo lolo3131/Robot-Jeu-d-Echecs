@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:universal_ble/universal_ble.dart';
 
 import 'cases.dart';
@@ -24,6 +24,7 @@ import 'plateau_simule.dart';
 import 'simulateur.dart';
 import 'theme_atelier.dart';
 import 'traducteur.dart';
+import '../commun/i18n.dart';
 
 /// Appli Mac d'atelier : construction et débogage de l'échiquier ECHECS.
 class AtelierApp extends StatefulWidget {
@@ -96,7 +97,10 @@ class _AtelierAppState extends State<AtelierApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return AvecLangue(builder: (context) => MaterialApp(
+      locale: locale,
+      localizationsDelegates: delegues,
+      supportedLocales: languesGerees,
       title: 'ECHECS Atelier',
       debugShowCheckedModeBanner: false,
       theme: C.theme(),
@@ -114,7 +118,7 @@ class _AtelierAppState extends State<AtelierApp> {
           montage: montage,
           traducteur: traducteur,
           leds: leds),
-    );
+    ));
   }
 }
 
@@ -558,7 +562,7 @@ class _PanneauJournal extends StatelessWidget {
                         color: Colors.white, fontWeight: FontWeight.w700)),
                 const SizedBox(width: 12),
                 Tooltip(
-                  message: 'Trames ChessLink qu\'échangerait l\'ESP32 en mode traducteur avec chess.com (simulé)',
+                  message: tr('Trames ChessLink qu\'échangerait l\'ESP32 en mode traducteur avec chess.com (simulé)'),
                   child: FilterChip(
                     label: const Text('ChessLink', style: TextStyle(fontSize: 12)),
                     selected: traducteur.actif,
@@ -569,8 +573,8 @@ class _PanneauJournal extends StatelessWidget {
                 const Spacer(),
                 IconButton(
                   tooltip: disposition.axe == Axis.vertical
-                      ? 'Mettre les panneaux côte à côte'
-                      : 'Empiler les panneaux',
+                      ? tr('Mettre les panneaux côte à côte')
+                      : tr('Empiler les panneaux'),
                   onPressed: disposition.basculerAxe,
                   icon: Icon(
                       disposition.axe == Axis.vertical
@@ -580,7 +584,7 @@ class _PanneauJournal extends StatelessWidget {
                       color: Colors.white70),
                 ),
                 IconButton(
-                  tooltip: 'Échanger les deux panneaux',
+                  tooltip: tr('Échanger les deux panneaux'),
                   onPressed: disposition.permuter,
                   icon: const Icon(Icons.swap_horiz, size: 18, color: Colors.white70),
                 ),
@@ -607,7 +611,7 @@ class _PanneauJournal extends StatelessWidget {
                   Niveau.chessLink => const Color(0xFFE1BEE7),
                 };
                 return SelectableText(
-                  l.toString(),
+                  '${l.heureTexte} ${l.prefixe} ${tr(l.texte)}',
                   style: TextStyle(
                       fontFamily: 'Menlo', fontSize: 12, color: couleur),
                 );

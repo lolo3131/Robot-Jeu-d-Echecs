@@ -9,9 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
   universal_ble: ^3.4.2
   crypto: ^3.0.3
   chess: ^0.8.1
+  speech_to_text: ^7.3.0
 
 dev_dependencies:
   flutter_test:

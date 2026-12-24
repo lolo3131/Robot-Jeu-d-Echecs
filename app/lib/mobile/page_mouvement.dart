@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../commun/grille.dart';
 import 'echiquier_tactile.dart';
 import 'liaison_mobile.dart';
+import '../commun/i18n.dart';
 
 /// Course du chariot réglée dans le firmware 0.2.x (mm, repère du plateau).
 const double _xMin = 25, _xMax = 375, _yMin = -25, _yMax = 425;

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../atelier/reglages.dart';
 import '../commun/panneau_reglages.dart';
+import '../commun/i18n.dart';
 
 class PageReglages extends StatelessWidget {
   const PageReglages({super.key, required this.reglages});

@@ -1,10 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 import 'package:flutter/services.dart';
 
 import '../atelier/cerveau.dart';
 import '../atelier/chemins.dart';
 import 'controleur.dart';
 import 'page_accueil.dart';
+import '../commun/i18n.dart';
 
 /// Appli compagnon Android, en mode sombre.
 class AppMobile extends StatefulWidget {
@@ -45,7 +46,10 @@ class _AppMobileState extends State<AppMobile> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => AvecLangue(builder: (context) => MaterialApp(
+        locale: locale,
+        localizationsDelegates: delegues,
+        supportedLocales: languesGerees,
         title: 'ECHECS',
         debugShowCheckedModeBanner: false,
         themeMode: ThemeMode.dark,
@@ -58,5 +62,5 @@ class _AppMobileState extends State<AppMobile> {
         home: _controleur != null
             ? PageAccueil(controleur: _controleur!)
             : Scaffold(body: Center(child: _erreur == null ? const CircularProgressIndicator() : Text(_erreur!))),
-      );
+      ));
 }

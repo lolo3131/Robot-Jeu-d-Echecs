@@ -1,10 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../atelier/cerveau.dart';
 import '../atelier/pendule.dart';
 import '../atelier/reglages.dart';
+import 'i18n.dart';
 
 /// Les deux pendules (ou le temps du coup), le camp au trait en évidence.
 class AffichagePendule extends StatelessWidget {

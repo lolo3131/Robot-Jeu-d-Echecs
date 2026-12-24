@@ -1,6 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import 'package:flutter/widgets.dart' as brut;
 
 import '../atelier/reglages.dart';
+import 'exemples_coups.dart';
+import 'i18n.dart';
 
 /// Les réglages de jeu : même liste sur le téléphone et dans l'atelier.
 class PanneauReglages extends StatelessWidget {
@@ -14,6 +17,27 @@ class PanneauReglages extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
         listenable: reglages,
         builder: (context, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          _titre('Langue'),
+          SegmentedButton<String>(
+            showSelectedIcon: false,
+            segments: const [
+              ButtonSegment(value: 'auto', label: Text('Auto')),
+              ButtonSegment(value: 'fr', label: Text('Français')),
+              ButtonSegment(value: 'en', label: Text('English')),
+              ButtonSegment(value: 'es', label: Text('Español')),
+            ],
+            selected: {r.langueChoisie},
+            onSelectionChanged: (s) => r.changer(() => r.langueChoisie = s.first),
+          ),
+          _bascule('Annoncer à voix haute le coup du robot', r.annonceRobot, (v) => r.annonceRobot = v),
+          const Text('Exemples de coups à dicter', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          // Texte brut : ces phrases sont déjà dans la langue de la dictée, à ne pas traduire.
+          for (final facons in exemplesCoups(langue))
+            brut.Text(facons.map((f) => '« $f »').join('  ·  '), style: const TextStyle(height: 1.5)),
+          const SizedBox(height: 4),
+          const Text('Dites la forme longue ou la courte, selon la position.',
+              style: TextStyle(fontSize: 12, color: Colors.white54)),
           _titre('Temps'),
           SegmentedButton<Cadence>(
             showSelectedIcon: false,
@@ -101,13 +125,13 @@ class PanneauReglages extends StatelessWidget {
   Widget _nombre(String titre, int valeur, int min, int max, void Function(int) f) => Row(children: [
         Expanded(child: Text(titre)),
         IconButton(
-          tooltip: 'Moins',
+          tooltip: tr('Moins'),
           onPressed: valeur > min ? () => r.changer(() => f(valeur - 1)) : null,
           icon: const Icon(Icons.remove_circle_outline),
         ),
         SizedBox(width: 36, child: Text('$valeur', textAlign: TextAlign.center)),
         IconButton(
-          tooltip: 'Plus',
+          tooltip: tr('Plus'),
           onPressed: valeur < max ? () => r.changer(() => f(valeur + 1)) : null,
           icon: const Icon(Icons.add_circle_outline),
         ),
@@ -128,7 +152,7 @@ class PanneauReglages extends StatelessWidget {
               Semantics(
                 button: true,
                 selected: e.key == choisie,
-                label: '$titre : ${e.key}',
+                label: tr('$titre : ${e.key}'),
                 child: GestureDetector(
                   onTap: () => r.changer(() => f(e.key)),
                   child: Container(

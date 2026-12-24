@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../commun/affichage_jeu.dart';
+import '../commun/commande_vocale.dart';
 import '../commun/panneau_reglages.dart';
 import 'cerveau.dart';
 import 'executeur.dart';
 import 'liaison.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 /// Fonctions 24 à 28 : partie, capteurs → coups, trajets, Stockfish, coup dicté.
 class PanneauCerveau extends StatefulWidget {
@@ -50,10 +52,10 @@ class _PanneauCerveauState extends State<PanneauCerveau> {
                 const Text('Cerveau du jeu', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 6),
                 Text(
-                  'Trait aux ${cerveau.traitAuxBlancs ? 'blancs' : 'noirs'}'
-                  '${cerveau.partie.in_checkmate ? ' — échec et mat' : cerveau.partie.in_check ? ' — échec' : ''}'
-                  '${cerveau.partie.game_over && !cerveau.partie.in_checkmate ? ' — partie nulle' : ''}'
-                  '   ·   capteurs : ${cerveau.etatCapteurs}',
+                  '${tr('Trait aux ${cerveau.traitAuxBlancs ? 'blancs' : 'noirs'}')}'
+                  '${tr(cerveau.partie.in_checkmate ? ' — échec et mat' : cerveau.partie.in_check ? ' — échec' : '')}'
+                  '${tr(cerveau.partie.game_over && !cerveau.partie.in_checkmate ? ' — partie nulle' : '')}'
+                  '   ·   ${tr('capteurs : ${cerveau.etatCapteurs}')}',
                   style: const TextStyle(color: C.texteFaible),
                 ),
                 if (cerveau.erreurRobot != null)
@@ -102,7 +104,7 @@ class _PanneauCerveauState extends State<PanneauCerveau> {
                   controller: _fen,
                   minLines: 1,
                   maxLines: 3,
-                  decoration: const InputDecoration(isDense: true, hintText: 'FEN ou PGN à charger'),
+                  decoration: InputDecoration(isDense: true, hintText: tr('FEN ou PGN à charger')),
                 ),
                 const SizedBox(height: 6),
                 OutlinedButton(
@@ -122,7 +124,7 @@ class _PanneauCerveauState extends State<PanneauCerveau> {
                 const SizedBox(height: 6),
                 TextField(
                   controller: _coup,
-                  decoration: const InputDecoration(isDense: true, hintText: 'coup'),
+                  decoration: InputDecoration(isDense: true, hintText: tr('coup')),
                   onSubmitted: (_) => _jouer(relie),
                 ),
                 const SizedBox(height: 6),
@@ -137,6 +139,16 @@ class _PanneauCerveauState extends State<PanneauCerveau> {
                   title: const Text('Le robot déplace les pièces'),
                 ),
                 FilledButton(onPressed: occupe ? null : () => _jouer(relie), child: const Text('Jouer')),
+                const SizedBox(height: 8),
+                CommandeVocale(
+                  cerveau: cerveau,
+                  refus: _refusDictee,
+                  jouer: (coup) async {
+                    await cerveau.jouer(coup.san, executer: relie && cerveau.robotJoueLesCoupsDictes);
+                    // Contre Stockfish, il répond comme après un coup joué à la main.
+                    if (cerveau.partieLancee && cerveau.arriveeNonDetectee.isEmpty) cerveau.faireJouerMoteur();
+                  },
+                ),
                 const SizedBox(height: 16),
                 const _Titre('Stockfish'),
                 if (!cerveau.moteur.installe)
@@ -213,6 +225,20 @@ class _PanneauCerveauState extends State<PanneauCerveau> {
         );
       },
     );
+  }
+
+  String? _refusDictee() {
+    if (cerveau.terminee) return 'La partie est terminée';
+    if (widget.executeur.enCours || cerveau.robotJoueBlanc != null) return 'Patientez, le robot travaille';
+    if (cerveau.partieLancee) {
+      if (cerveau.mode == ModeJeu.contreMoteur && cerveau.traitAuxBlancs != cerveau.moteurAvecLesNoirs) {
+        return 'Ce n\'est pas votre tour';
+      }
+      if (cerveau.miseEnPlaceAFaire || cerveau.casesEnEcart.isNotEmpty) {
+        return 'Plateau non conforme : ${cerveau.casesEnEcart.join(', ')}';
+      }
+    }
+    return null;
   }
 
   void _jouer(bool relie) {

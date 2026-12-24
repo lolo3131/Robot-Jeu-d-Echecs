@@ -15,6 +15,9 @@ import 'pendule.dart';
 import 'profil.dart';
 import 'reglages.dart';
 import 'simulateur.dart';
+import '../commun/annonce.dart';
+import '../commun/dictee.dart';
+import '../commun/i18n.dart' show Langue, langue;
 
 /// Un coup légal, avec ses cases de départ et d'arrivée (déduites du plateau).
 class CoupLegal {
@@ -495,6 +498,10 @@ class Cerveau extends ChangeNotifier {
   CoupLegal? trouverCoup(String texte) {
     final legaux = coupsLegaux();
     final t = texte.trim();
+    if (langue != Langue.fr) {
+      final dit = comprendre(t, [for (final c in legaux) (san: c.san, de: c.de, vers: c.vers, piece: c.piece)], langue: langue);
+      if (dit.san != null) return legaux.firstWhere((c) => c.san == dit.san);
+    }
     for (final c in legaux) {
       if (c.san == t || c.san.replaceAll(RegExp(r'[+#]'), '') == t.replaceAll(RegExp(r'[+#]'), '')) return c;
     }
@@ -563,7 +570,7 @@ class Cerveau extends ChangeNotifier {
   // ---------- Jouer un coup ----------
 
   /// Joue un coup dans la partie ; si [executer], le robot déplace les pièces.
-  Future<CoupLegal> jouer(String texte, {required bool executer}) async {
+  Future<CoupLegal> jouer(String texte, {required bool executer, bool annoncer = false}) async {
     final c = trouverCoup(texte);
     if (c == null) throw StateError('Coup non reconnu ou illégal : « $texte »');
     if (fin != null) throw StateError('Partie terminée : ${fin!.texte}');
@@ -584,6 +591,12 @@ class Cerveau extends ChangeNotifier {
     if (partie.in_checkmate) journal.info('Échec et mat !');
     arriveeNonDetectee = {};
     notifyListeners();
+    // Dit au moment où le robot part ; il ne l'attend pas.
+    if (annoncer && reglages.annonceRobot) {
+      unawaited(annoncerCoup(san: c.san, piece: c.piece, de: c.de, vers: c.vers).then((erreur) => erreur == null
+          ? journal.info('Coup annoncé : ${c.san}')
+          : journal.erreur('Annonce vocale impossible : $erreur')));
+    }
     if (executer) {
       // Cases où le robot doit avoir posé une pièce (pas la promotion, posée à la main ensuite).
       final avantCases = plateau(avant), apresCases = plateau(fen);
@@ -709,7 +722,7 @@ class Cerveau extends ChangeNotifier {
     try {
       final uci = await moteur.meilleurCoup(fen, niveau: niveau);
       journal.info('Stockfish propose $uci');
-      return await jouer(uci, executer: executer);
+      return await jouer(uci, executer: executer, annoncer: true);
     } finally {
       robotJoueBlanc = null;
       notifyListeners();

@@ -28,6 +28,10 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>L'atelier ECHECS écoute le coup que vous dictez.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>L'atelier ECHECS transcrit le coup que vous dictez.</string>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>L'atelier ECHECS utilise le Bluetooth pour dialoguer avec l'échiquier.</string>
 </dict>

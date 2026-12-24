@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'cerveau.dart';
 import 'executeur.dart';
@@ -7,6 +7,7 @@ import 'liaison.dart';
 import 'portique.dart';
 import 'profil.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 /// Fonctions 14 à 19 : déplacement manuel, aller à une case, vitesse,
 /// calibration de la grille, répétabilité, trajectoire prévue et réelle.
@@ -357,7 +358,7 @@ class _PanneauMouvementState extends State<PanneauMouvement> {
                       TextButton(onPressed: essai.positionDeDepart, child: const Text('Départ')),
                       TextButton(onPressed: essai.vider, child: const Text('Vider')),
                       Tooltip(
-                        message: 'Diamètre des socles : distance minimale gardée entre deux pièces',
+                        message: tr('Diamètre des socles : distance minimale gardée entre deux pièces'),
                         child: Text('Ø ${essai.diametreSocle.round()} mm',
                             style: const TextStyle(fontSize: 12, color: C.texteFaible)),
                       ),
@@ -627,7 +628,7 @@ class _PeintreTrajectoire extends CustomPainter {
     canvas.drawLine(rangement - const Offset(13, 0), rangement + const Offset(13, 0), repere);
     canvas.drawLine(rangement - const Offset(0, 13), rangement + const Offset(0, 13), repere);
     final nom = TextPainter(
-        text: const TextSpan(text: 'rangement', style: TextStyle(fontSize: 11, color: Color(0xFF6FE08A))),
+        text: TextSpan(text: tr('rangement'), style: TextStyle(fontSize: 11, color: Color(0xFF6FE08A))),
         textDirection: TextDirection.ltr)
       ..layout();
     nom.paint(canvas, rangement + const Offset(-20, -30));

@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'leds_atelier.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 /// Page LED : les 8 LED allumées ou éteintes d'un coup, ou une par une.
 class PanneauLeds extends StatelessWidget {
@@ -86,7 +87,7 @@ class PanneauLeds extends StatelessWidget {
   Widget _led(int i, bool libre) {
     final nom = leds.etat[i];
     return Tooltip(
-      message: nom == null ? 'Allumer la LED ${i + 1}' : 'Éteindre la LED ${i + 1}',
+      message: tr(nom == null ? 'Allumer la LED ${i + 1}' : 'Éteindre la LED ${i + 1}'),
       child: InkWell(
         customBorder: const CircleBorder(),
         onTap: libre ? () => _essayer(leds.regler(i + 1, nom == null)) : null,

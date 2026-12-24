@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'journal.dart';
 import 'liaison.dart';
 import 'portique.dart';
 import 'profil.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 String nomCase(int i) => '${'abcdefgh'[i % 8]}${i ~/ 8 + 1}';
 
@@ -249,7 +250,7 @@ class PanneauCases extends StatelessWidget {
                             child: RotatedBox(
                               quarterTurns: 3,
                               child: Image.asset('assets/heaume.png',
-                                  fit: BoxFit.contain, semanticLabel: 'Logo ECHECS, bouton marche / arrêt, bord gauche'),
+                                  fit: BoxFit.contain, semanticLabel: tr('Logo ECHECS, bouton marche / arrêt, bord gauche')),
                             ),
                           ),
                         ]);
@@ -329,7 +330,7 @@ class _PeintreCases extends CustomPainter {
     void texte(String t, Offset o, double taille, Color couleur, {bool gras = false}) {
       final tp = TextPainter(
         text: TextSpan(
-            text: t,
+            text: tr(t),
             style: TextStyle(fontSize: taille, color: couleur, fontWeight: gras ? FontWeight.w700 : FontWeight.w400)),
         textDirection: TextDirection.ltr,
       )..layout();

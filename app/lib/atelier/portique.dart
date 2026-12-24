@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'liaison.dart';
 import 'profil.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 /// Dessin vu de dessus de la mécanique rév. O.1 (compacte, CoreXY à fils) :
 /// 2 rails fixes, poutre à 2 tubes portée par 2 blocs d'extrémité, chariot de
@@ -52,7 +53,7 @@ class Portique {
     }
     for (final (nom, f, r) in const [('a1', 0, 0), ('h1', 7, 0), ('a8', 0, 7), ('h8', 7, 7)]) {
       final tp = TextPainter(
-        text: TextSpan(text: nom, style: const TextStyle(fontSize: 11, color: C.texteFaible)),
+        text: TextSpan(text: tr(nom), style: const TextStyle(fontSize: 11, color: C.texteFaible)),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, px(profil.centreIndices(f.toDouble(), r.toDouble())) - Offset(tp.width / 2, tp.height / 2));
@@ -134,7 +135,7 @@ class Portique {
     // Repères.
     void etiquette(String t, Offset o) {
       final tp = TextPainter(
-        text: TextSpan(text: t, style: TextStyle(fontSize: 11, color: C.texteFaible.withValues(alpha: opacite))),
+        text: TextSpan(text: tr(t), style: TextStyle(fontSize: 11, color: C.texteFaible.withValues(alpha: opacite))),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, o - Offset(tp.width / 2, tp.height / 2));

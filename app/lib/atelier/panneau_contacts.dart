@@ -1,10 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../commun/grille.dart';
 import 'liaison.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 /// Micro-rupteurs de fin de course X− et Y− : état en direct (FDC? et BRUT? sondés
 /// toutes les 300 ms), niveau brut des broches, nombre d'appuis, chronologie des
@@ -297,7 +298,7 @@ class _PeintreSchema extends CustomPainter {
 
   void _texte(Canvas canvas, String t, Offset centre, double taille, Color couleur) {
     final tp = TextPainter(
-      text: TextSpan(text: t, style: TextStyle(fontSize: taille, color: couleur, height: 1)),
+      text: TextSpan(text: tr(t), style: TextStyle(fontSize: taille, color: couleur, height: 1)),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, centre - Offset(tp.width / 2, tp.height / 2));
@@ -327,7 +328,7 @@ class _PeintreCourbe extends CustomPainter {
     }
     for (final (rang, nom) in [(0, 'X−'), (1, 'Y−')]) {
       final tp = TextPainter(
-        text: TextSpan(text: nom, style: const TextStyle(fontSize: 10, color: C.texteFaible)),
+        text: TextSpan(text: tr(nom), style: const TextStyle(fontSize: 10, color: C.texteFaible)),
         textDirection: TextDirection.ltr,
       )..layout();
       tp.paint(canvas, Offset(2, rang * 34.0 + 8));

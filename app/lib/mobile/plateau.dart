@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
+import '../commun/i18n.dart';
 
 /// Échiquier affiché sur le téléphone, a1 en bas à gauche (retournable).
 class Plateau extends StatelessWidget {

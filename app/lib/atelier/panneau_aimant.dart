@@ -1,12 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'executeur.dart';
 import 'liaison.dart';
 import 'portique.dart';
 import 'profil.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 /// Banc de force (fonction 22) : on augmente la puissance par pas de 5 %
 /// jusqu'à ce que la pièce suive l'aimant de [de] à [vers] ; les capteurs disent
@@ -197,6 +198,19 @@ class _PanneauAimantState extends State<PanneauAimant> {
                 ),
               ),
             ]),
+            SwitchListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              title: const Text('Force par pièce pour les coups du cerveau'),
+              subtitle: const Text(
+                  'Désactivé : le cerveau utilise la prise réglée ci-dessus. Activé : minimum mesuré au banc + 15 % par type de pièce.',
+                  style: TextStyle(fontSize: 12, color: C.texteFaible)),
+              value: profil.forceParPiece,
+              onChanged: (v) => setState(() {
+                profil.forceParPiece = v;
+                profil.sauver();
+              }),
+            ),
             const SizedBox(height: 16),
             const _Titre('Banc de force'),
             const Text(

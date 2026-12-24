@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/painting.dart' show Axis;
 
+import '../commun/commande_vocale.dart';
+import '../commun/dictee.dart';
 import 'cases.dart';
 import 'cerveau.dart';
 import 'chemins.dart';
@@ -21,6 +23,7 @@ import 'panneau_mouvement.dart';
 import 'profil.dart';
 import 'simulateur.dart';
 import 'traducteur.dart';
+import '../commun/i18n.dart' show langue;
 
 /// Pilotage de l'atelier par Claude, par boîte aux lettres de fichiers :
 ///   - Claude dépose  ~/Jeux d'echec/atelier/pilote/commande-<id>.json
@@ -62,7 +65,7 @@ import 'traducteur.dart';
 ///   iti_calculer {"de": "b1", "vers": "c3"}, iti_executer {"de", "vers", "aimant": true} (fond)
 ///   mag {"p": 0..100}, mag_banc {"de": "e2", "vers": "e3", "piece": "P"} (fond)
 ///   jeu_lancer {"evaluation"?, "niveau"?} / jeu_arreter (LED de partie, firmware 0.2.8), jeu_etat, jeu_reglages {"cadence": "parCoup", "secondes_par_coup": 10…}, jeu_nulle, jeu_indice, jeu_nouvelle, jeu_zones_videes, jeu_fen {"fen"}, jeu_pgn {"pgn"}, jeu_coups (coups légaux),
-///   jeu_jouer {"coup": "e4" | "g1f3" | "cavalier f3", "robot": true} (fond),
+///   jeu_jouer {"coup": "e4" | "g1f3" | "cavalier f3", "robot": true} (fond), jeu_dicter {"texte": "cavalier f trois"} (fond),
 ///   jeu_stockfish {"robot": true} (fond), jeu_mode {"mode": "contre_moteur"|"deux_joueurs",
 ///   "moteur_noirs": true, "niveau": 8}, stockfish_installer (fond)
 class Pilote extends ChangeNotifier {
@@ -482,6 +485,15 @@ class Pilote extends ChangeNotifier {
         final robot = c['robot'] != false && liaison.etat == EtatLiaison.connecte;
         _enFond('coup $texte', cerveau.jouer(texte, executer: robot).then((x) => x.san));
         return {'lance': true};
+      case 'jeu_dicter':
+        // Comme une phrase entendue au micro (sans le micro ni le délai d'annulation).
+        final phrase = c['texte'];
+        if (phrase is! String) throw const FormatException('Donner "texte"');
+        final dictee = comprendre(phrase, coupsPourDictee(cerveau), langue: langue);
+        if (dictee.san == null) throw FormatException(dictee.raison ?? 'Pas un coup : "$phrase"');
+        final avecRobot = c['robot'] != false && liaison.etat == EtatLiaison.connecte;
+        _enFond('coup dicté $phrase', cerveau.jouer(dictee.san!, executer: avecRobot).then((x) => x.san));
+        return {'lance': true, 'compris': dictee.san};
       case 'jeu_stockfish':
         final robotSf = c['robot'] != false && liaison.etat == EtatLiaison.connecte;
         _enFond('coup de Stockfish', cerveau.coupDuMoteur(executer: robotSf).then((x) => x.san));

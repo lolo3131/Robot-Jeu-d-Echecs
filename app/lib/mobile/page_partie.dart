@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../atelier/cerveau.dart';
 import '../commun/affichage_jeu.dart';
+import '../commun/commande_vocale.dart';
 import 'controleur.dart';
 import 'page_partie_logique.dart';
 import 'page_reglages.dart';
 import 'plateau.dart';
+import '../commun/i18n.dart';
 
 /// La partie en cours : plateau, consigne du moment, commandes.
 class PagePartie extends StatelessWidget {
@@ -92,13 +94,13 @@ class PagePartie extends StatelessWidget {
                 title: Text(cerveau.mode == ModeJeu.contreMoteur ? 'Niveau ${cerveau.niveau}' : 'Deux joueurs'),
                 actions: [
                   IconButton(
-                    tooltip: 'Réglages',
+                    tooltip: tr('Réglages'),
                     onPressed: () => Navigator.of(context)
                         .push(MaterialPageRoute<void>(builder: (_) => PageReglages(reglages: r))),
                     icon: const Icon(Icons.tune),
                   ),
                   IconButton(
-                    tooltip: 'Terminer la partie',
+                    tooltip: tr('Terminer la partie'),
                     onPressed: c.occupe ? null : () => _confirmerAbandon(context),
                     icon: const Icon(Icons.flag),
                   ),
@@ -142,6 +144,10 @@ class PagePartie extends StatelessWidget {
                       child: Text(c.message!, style: const TextStyle(color: Colors.orangeAccent)),
                     ),
                   const SizedBox(height: 10),
+                  if (!fini) ...[
+                    CommandeVocale(cerveau: cerveau, refus: () => c.refusDictee, jouer: c.jouerDicte),
+                    const SizedBox(height: 10),
+                  ],
                   if (c.executeur.enCours)
                     FilledButton.icon(
                       style: FilledButton.styleFrom(backgroundColor: Colors.red.shade700, foregroundColor: Colors.white),

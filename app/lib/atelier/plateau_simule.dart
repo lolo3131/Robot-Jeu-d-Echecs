@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../commun/grille.dart';
 import 'liaison.dart';
 import 'simulateur.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 enum ModeClic { poser, retirer, deplacer, chariot }
 

@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'cases.dart';
 import 'cerveau.dart';
@@ -13,6 +13,7 @@ import 'liaison.dart';
 import 'simulateur.dart';
 import 'profil.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 enum Statut { aFaire, enCours, ok, probleme }
 

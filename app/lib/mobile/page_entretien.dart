@@ -1,10 +1,11 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import '../atelier/profil.dart';
 import 'controleur.dart';
 import 'plateau.dart';
+import '../commun/i18n.dart';
 
 /// Entretien sans le Mac : capteurs, calibration des 4 coins, force de l'aimant, journal.
 class PageEntretien extends StatefulWidget {

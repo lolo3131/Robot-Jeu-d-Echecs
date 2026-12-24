@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'liaison.dart';
 import 'outils_firmware.dart';
 import 'theme_atelier.dart';
+import '../commun/i18n.dart';
 
 /// Fonction 5 : fabriquer le firmware, le téléverser en USB (première fois),
 /// puis le mettre à jour sans fil par Bluetooth.

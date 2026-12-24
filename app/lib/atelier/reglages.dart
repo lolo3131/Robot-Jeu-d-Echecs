@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 
 import 'chemins.dart';
+import '../commun/i18n.dart';
 
 /// Façon de compter le temps.
 enum Cadence { aucune, parCoup, partie }
@@ -37,6 +38,10 @@ class Reglages extends ChangeNotifier {
   bool evaluationLeds = true;
   bool evaluationEcran = false;
 
+  // Langue (« auto » : celle de l'appareil) et annonce vocale du coup du robot
+  String langueChoisie = 'auto';
+  bool annonceRobot = false;
+
   // Pendule
   Cadence cadence = Cadence.aucune;
   int secondesParCoup = 10;
@@ -54,6 +59,8 @@ class Reglages extends ChangeNotifier {
   static File get _fichier => File('${Chemins.atelier.path}/reglages.json');
 
   Map<String, Object?> versJson() => {
+        'langue': langueChoisie,
+        'annonce_robot': annonceRobot,
         'leds_jeu': ledsJeu,
         'luminosite': luminosite,
         'couleur_jouer': couleurJouer,
@@ -80,6 +87,8 @@ class Reglages extends ChangeNotifier {
     int n(String cle, int defaut, int min, int max) =>
         j[cle] is num ? (j[cle] as num).toInt().clamp(min, max).toInt() : defaut;
     String c(String cle, String defaut) => couleursLed.containsKey(j[cle]) ? j[cle] as String : defaut;
+    if (const {'auto', 'fr', 'en', 'es'}.contains(j['langue'])) langueChoisie = j['langue'] as String;
+    annonceRobot = b('annonce_robot', annonceRobot);
     ledsJeu = b('leds_jeu', ledsJeu);
     luminosite = n('luminosite', luminosite, 40, 100);
     couleurJouer = c('couleur_jouer', couleurJouer);
@@ -107,12 +116,14 @@ class Reglages extends ChangeNotifier {
     } catch (e) {
       debugPrint('Réglages illisibles : $e');
     }
+    choixLangue.value = langueChoisie;
     notifyListeners();
   }
 
   /// Modifie, enregistre et prévient les écrans et les LED.
   void changer(void Function() modification) {
     modification();
+    choixLangue.value = langueChoisie;
     if (_charge) {
       try {
         _fichier.writeAsStringSync(jsonEncode(versJson()));

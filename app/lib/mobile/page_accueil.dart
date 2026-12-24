@@ -1,11 +1,12 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text;
 
 import 'controleur.dart';
 import 'page_entretien.dart';
 import 'page_partie.dart';
 import 'page_reglages.dart';
+import '../commun/i18n.dart';
 
 /// Accueil : liaison avec l'échiquier, nouvelle partie, reprise, entretien.
 class PageAccueil extends StatefulWidget {
@@ -66,7 +67,7 @@ class _PageAccueilState extends State<PageAccueil> {
                 padding: const EdgeInsets.all(24),
                 children: [
                   Center(
-                    child: Image.asset('assets/heaume_blanc.png', height: 120, semanticLabel: 'Heaume de roi, logo ECHECS'),
+                    child: Image.asset('assets/heaume_blanc.png', height: 120, semanticLabel: tr('Heaume de roi, logo ECHECS')),
                   ),
                   const SizedBox(height: 12),
                   Center(
