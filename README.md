@@ -28,7 +28,7 @@ Projet entièrement fait maison : bois, pièces imprimées en 3D, électronique 
 
 | Version | Date | Contenu |
 |---|---|---|
-| [V1.0](../../releases/tag/V1.0) | 23/12/2026 | Première version publiée : application Android (`ECHECS.apk`), application d'atelier Mac et firmware ESP32 0.2.14. |
+| [V1.0](../../releases/tag/V1.0) | 24/12/2026 | Première version publiée : application Android (`ECHECS.apk`), application d'atelier Mac et firmware ESP32 0.2.19. |
 
 ## Les grandes parties
 
