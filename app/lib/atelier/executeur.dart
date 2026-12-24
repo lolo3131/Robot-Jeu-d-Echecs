@@ -42,6 +42,13 @@ class Executeur extends ChangeNotifier {
     if (rep.startsWith('ERR')) throw StateError(rep);
   }
 
+  /// Mode rangement : aimant coupé puis HOME, le chariot reste à côté des micro-interrupteurs
+  /// (près de a8).
+  Future<void> ranger() => sequence('Rangement', () async {
+        await aimant(0);
+        await home();
+      });
+
   Future<void> allerA(double x, double y, {double? v}) async {
     _verifierArret();
     (x, y) = Geometrie.borner((x, y)); // protection du fin de course pour tous les déplacements

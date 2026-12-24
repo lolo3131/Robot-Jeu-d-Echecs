@@ -1,4 +1,7 @@
 // ECHECS — firmware de l'ESP32 (échiquier connecté)
+// Version 0.2.17 (23/12/2026) : origine faite et chariot à l'arrêt = LED 4 et 5 en pulsation verte lente (attente).
+// Version 0.2.16 (23/12/2026) : LED de partie (LEDJ) : blanc, bleu et leurs mélanges (les deux camps) à 30 %.
+// Version 0.2.15 (23/12/2026) : statut et HOME sur les LED 4 (X) et 5 (Y) ; jauge sur les LED 1, 2, 3, 6, 7, 8.
 // Version 0.2.12 (23/12/2026) : chenillard bleu sur les 8 LED pendant la mise à jour par Bluetooth.
 // Version 0.2.11 (23/12/2026) : liaison Bluetooth perdue = annonce relancée toutes les 3 s jusqu'à la reconnexion,
 //                             LED 1 et 2 en pulsation bleue lente tant que rien n'est connecté (0.2.13).
@@ -62,7 +65,7 @@
 //   OTA ABORT               -> OK OTA ANNULE
 // Ordres de la version 0.2 :
 //   HOME                    -> OK HOME puis POS x y (ou ERR HOME <raison>) ; obligatoire avant MOVE.
-//                              Depuis 0.2.1, le chariot se gare en a1 (PARK_X, PARK_Y) avant OK HOME.
+//                              Depuis 0.2.19, rangement près des micro-interrupteurs : ORIGINE + 3 mm sur X et Y.
 //   MOVE x y [v [vs [a]]]   -> POS x y toutes les 100 ms pendant le trajet, puis OK MOVE x y (un par MOVE, dans l'ordre)
 //                              (mm, repère du plateau ; v en mm/s, 90 par défaut, 150 au plus ;
 //                              vs : vitesse de sortie, 0 = arrêt ; > 5 mm/s : enchaîne sur le MOVE suivant sans s'arrêter ;
@@ -87,7 +90,7 @@
 #include "soc/gpio_reg.h"
 #include "freertos/ringbuf.h"
 
-#define VERSION "0.2.14"
+#define VERSION "0.2.19"
 #define NOM_BLE "ECHECS"
 
 // Brochage rév. N.8, plan « 8 et 8 » du 20/12/2026 (CNC shield V3 câblé comme pour un Uno).
@@ -96,13 +99,14 @@
 #define BROCHE_STEP_B 22   // Y.STEP (D3)
 #define BROCHE_DIR_A 13    // X.DIR (D5)
 #define BROCHE_DIR_B 15    // Y.DIR (D6)
-// Fins de course X− et Y− : micro-rupteurs vers la masse, tirage interne.
+// Fins de course X− et Y− : contacts C + NC vers la masse, tirage interne.
+// Au repos le contact est fermé (niveau bas) ; déclenché ou débranché, niveau haut.
 #define BROCHE_FDC_X 27    // shield D9
 #define BROCHE_FDC_Y 14    // shield D10
 // 0.1.7 : micro-rupteurs câblés en C + NO (11/12/2026) : contact fermé à la masse = déclenché.
 // Attention : un fil coupé se lit « repos » (non détecté).
 #define FDC_DECLENCHE LOW
-// LED WS2812B en chaîne sur TX0 (JD 3) : R3 330 Ω en série côté LED, + par D2 1N4148 depuis le 5 V de l'abaisseur MP1584.
+// LED WS2812B en chaîne sur TX0 (JD 3) : R3 330 Ω en série côté LED, + par D2 1N4148 depuis le 5 V du module CPT.
 // Électroaimant : GPIO 12 -> R1 -> grille de Q1 (R2 vers la masse : coupé au démarrage). D1 SB5100.
 #define BROCHE_MAG 12
 #define MAG_FREQ 20000                // PWM 20 kHz, inaudible
@@ -199,6 +203,14 @@ static void ledEnvoyer() {
   for (int i = 0; i < NB_LED; i++)
     for (int c = 0; c < 3; c++) val[i][c] = (uint16_t)couleurs[i][c] * PLAFOND_LED / 255;
   ledTrame(val);
+}
+
+// Couleurs des camps (blanc, bleu et les mélanges des deux sur la barre) ramenées à 30 %. Les autres
+// couleurs (vert, orange, rouge...) passent telles quelles. Reconnaissance : g = r + (b - r) x 40 / 255.
+static void attenuerCamps(long *c) {
+  long ecart = c[1] * 255 - (c[0] * 255 + (c[2] - c[0]) * 40);
+  if (c[2] <= 0 || c[0] > c[2] || ecart < -510 || ecart > 510) return;
+  for (int k = 0; k < 3; k++) c[k] = (c[k] * 3 + 5) / 10;
 }
 
 static void ledDemarrer() {
@@ -302,9 +314,6 @@ static void casesSurveiller() {
 #define COURSE_RECHERCHE_Y 500.0f
 // Après la prise d'origine, le chariot va se garer en a1 : trop près des micro-rupteurs,
 // les vibrations donnaient de fausses détections (11/12/2026).
-#define PARK_X 25.0f
-#define PARK_Y 25.0f
-#define V_PARK 30.0f
 
 static Preferences reglages;
 // Coordonnées du chariot après la prise d'origine (point de bascule + 1 mm) et course logicielle,
@@ -682,16 +691,8 @@ static void suiteHome() {
     case H_FIN_Y:
       posA = 0; posB = 0;
       origineFaite = true;
-      {
-        float px = PARK_X < limXmin ? limXmin : (PARK_X > limXmax ? limXmax : PARK_X);
-        float py = PARK_Y < limYmin ? limYmin : (PARK_Y > limYmax ? limYmax : PARK_Y);
-        int32_t cA = lroundf(((px - origX) - (py - origY)) * PAS_PAR_MM);
-        int32_t cB = lroundf(((px - origX) + (py - origY)) * PAS_PAR_MM);
-        etatHome = H_RANGE;
-        if (trajetPas(cA - posA, cB - posB, V_PARK, false, false)) break;
-      }
-      // rien à parcourir : terminé tout de suite
-      [[fallthrough]];
+      // 0.2.19 : rangement 3 mm plus loin des micro-interrupteurs sur X et Y (l'origine ne change pas).
+      etatHome = H_RANGE; trajetMm(3, 3, 10, false); break;
     case H_RANGE:
       etatHome = H_RIEN;
       dire("OK HOME");
@@ -701,11 +702,11 @@ static void suiteHome() {
   }
 }
 
-// ---- LED animées (0.2.5). LED 1 = axe X, LED 2 = axe Y.
+// ---- LED animées (0.2.5). LED 4 = axe X, LED 5 = axe Y.
 //   Pas d'origine : les 2 respirent en orange (3 s).
 //   HOME : l'axe recherché respire en vert (1 s), l'axe trouvé reste vert.
-//   HOME réussi : vague verte sur les 8 LED, puis LED 1 et 2 vertes. HOME raté : 2 pulsations rouges.
-//   LED 3 à 8 (0.2.6) : jauge bleue de l'électroaimant (puissance demandée), la dernière LED allumée
+//   HOME réussi : vague verte sur les 8 LED, puis LED 4 et 5 en respiration verte lente. HOME raté : 2 pulsations rouges.
+//   LED 1, 2, 3, 6, 7, 8 (0.2.6, réparties en 0.2.15) : jauge bleue de l'électroaimant (puissance demandée), la dernière LED allumée
 //   en partie selon le reste ; montée et descente fondues.
 //   Tous les changements d'état sont fondus. Les valeurs sont calculées en niveaux réels (0..PLAFOND_LED),
 //   avec courbe gamma et tramage temporel pour lisser les 26 niveaux permis par le plafond de 10 %.
@@ -713,6 +714,7 @@ static void suiteHome() {
 #define LED_FONDU_MS   300.0f  // fondu d'un état à l'autre
 #define LED_VAGUE_MS   1400
 #define LED_ALERTE_MS  1600
+#define LED_STATUT     3       // indice de la 1re LED de statut : LED 4 (X), la suivante est la LED 5 (Y)
 
 // 0 -> 1 -> 0 sur une période, corrigé pour l'oeil (gamma 2,2).
 static float souffle(uint32_t ms, uint32_t periode) {
@@ -723,7 +725,7 @@ static float souffle(uint32_t ms, uint32_t periode) {
 static void ledAnimer() {
   static uint32_t dernier = 0, debutHome = 0, debutVague = 0;
   static bool enHome = false;
-  static float cour[2][3];               // niveaux affichés des LED 1 et 2
+  static float cour[2][3];               // niveaux affichés des LED de statut (4 et 5)
   static float reste[NB_LED][3];         // tramage
   static uint8_t envoye[NB_LED][3];
   static float cm[NB_LED][3];            // niveaux affichés en mode appli (fondus)
@@ -755,7 +757,7 @@ static void ledAnimer() {
   if (debutVague && t - debutVague >= LED_VAGUE_MS) debutVague = 0;
   if (ledEchecDebut && t - ledEchecDebut >= LED_ALERTE_MS) ledEchecDebut = 0;
 
-  // Couleur visée des LED 1 et 2 (rouge, vert, bleu de 0 à 1).
+  // Couleur visée des LED de statut 4 et 5 (rouge, vert, bleu de 0 à 1).
   float vise[2][3] = {{0, 0, 0}, {0, 0, 0}};
   if (home) {
     float s = souffle(t - debutHome, 1000);
@@ -770,8 +772,8 @@ static void ledAnimer() {
   } else if (!origineFaite) {
     float s = 0.08f + 0.92f * souffle(t, 3000);
     for (int i = 0; i < 2; i++) { vise[i][0] = s; vise[i][1] = 0.38f * s; }
-  } else {
-    vise[0][1] = vise[1][1] = 1;
+  } else {  // en attente : respiration verte lente (4 s) ; fixe pendant un déplacement
+    vise[0][1] = vise[1][1] = moveEnCours ? 1 : 0.08f + 0.92f * souffle(t, 4000);
   }
 
   float pasMax = PLAFOND_LED * min(dt, (uint32_t)50) / LED_FONDU_MS;
@@ -779,7 +781,7 @@ static void ledAnimer() {
     for (int c = 0; c < 3; c++)
       cour[i][c] += constrain(vise[i][c] * PLAFOND_LED - cour[i][c], -pasMax, pasMax);
 
-  // Jauge de l'électroaimant sur les LED 3 à 8 : 0 à 6 LED, lissée.
+  // Jauge de l'électroaimant sur les LED 1, 2, 3 puis 6, 7, 8 : 0 à 6 LED, lissée.
   static float jauge = 0;
   const float nbJauge = NB_LED - 2;
   float pasJauge = nbJauge * min(dt, (uint32_t)50) / 400.0f;
@@ -789,15 +791,17 @@ static void ledAnimer() {
   uint8_t val[NB_LED][3];
   float tete = debutVague ? -2.0f + (NB_LED + 3.0f) * (t - debutVague) / LED_VAGUE_MS : 0;
   for (int i = 0; i < NB_LED; i++) {
+    bool statut = i == LED_STATUT || i == LED_STATUT + 1;
     for (int c = 0; c < 3; c++) {
       float n;
       if (debutVague && !ledManuel) {
         n = c == 1 ? PLAFOND_LED * expf(-(i - tete) * (i - tete) / 1.5f) : 0;
-        if (i < 2) cour[i][c] = n;
-      } else if (i < 2 && !ledManuel) {
-        n = cour[i][c];
+        if (statut) cour[i - LED_STATUT][c] = n;
+      } else if (statut && !ledManuel) {
+        n = cour[i - LED_STATUT][c];
       } else if (!ledManuel) {
-        float f = constrain(jauge - (i - 2), 0.0f, 1.0f);
+        int rang = i < LED_STATUT ? i : i - 2;  // la jauge saute les 2 LED de statut
+        float f = constrain(jauge - rang, 0.0f, 1.0f);
         n = PLAFOND_LED * powf(f, 2.2f) * BLEU[c];
       } else {
         // Mode appli : couleur demandée, éventuellement pulsée, avec fondu entre deux états.
@@ -1038,6 +1042,7 @@ static void traiterOrdre(String ordre) {
     if (!bon) { dire("ERR LEDJ 8 x (r g b p) : r,g,b 0..255 ; p = 0 ou 400..10000 ms"); return; }
     if (!ledPret) { dire("ERR LED RMT indisponible"); return; }
     for (int i = 0; i < NB_LED; i++) {
+      attenuerCamps(&v[i * 4]);
       for (int c = 0; c < 3; c++) couleurs[i][c] = v[i * 4 + c];
       periodeLed[i] = v[i * 4 + 3];
     }
@@ -1170,7 +1175,7 @@ void setup() {
   if (!s) arret("advertising", s);
   journal.println("Annonce Bluetooth : " NOM_BLE);
 
-  // Firmware démarré : ledAnimer() fait respirer les LED 1 et 2 en orange.
+  // Firmware démarré : ledAnimer() fait respirer les LED 4 et 5.
 }
 
 void loop() {

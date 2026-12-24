@@ -82,9 +82,9 @@ class Montage extends ChangeNotifier {
           'Masse des LED = masse de l\'ESP32 (même module CPT).',
       'Firmware 0.1.6 ou plus (module Firmware, mise à jour sans fil). TX0 sert aux LED : plus aucun message sur le port '
           'série USB. Pendant un téléversement par USB, les LED peuvent s\'allumer au hasard : c\'est normal.',
-      'Remettre sous tension : seule la LED 1 s\'allume, en vert, quand le firmware a démarré (0.1.6 ou plus). Se reconnecter (module Liaison).',
+      'Remettre sous tension : les LED 4 et 5 s\'allument (statut) quand le firmware a démarré (0.2.15 ou plus). Se reconnecter (module Liaison).',
       'Lancer le test en regardant le ruban (luminosité plafonnée à 10 % par le firmware).',
-    ], 'Allume les 8 LED en rouge, en vert puis en bleu, fait courir une LED blanche de 1 à 8, puis remet la LED 1 en vert.'),
+    ], 'Allume les 8 LED en rouge, en vert puis en bleu, fait courir une LED blanche de 1 à 8, puis rend les LED au statut.'),
     EtapeMontage('origine', 'Prise d\'origine', [
       'Placer le chariot vers le milieu du plateau.',
       'Garder la main près de l\'interrupteur : couper si le chariot part vers toi ou vers la droite.',
@@ -229,7 +229,7 @@ class Montage extends ChangeNotifier {
 
   /// LED n (0 = toutes) à la couleur r g b ; attend la réponse.
   Future<void> _led(int n, int r, int g, int b) async {
-    if (_annule && !(n == 0 && r == 0 && g == 0 && b == 0) && !(n == 1 && r == 0 && g == 255 && b == 0)) {
+    if (_annule && !(n == 0 && r == 0 && g == 0 && b == 0)) {
       throw StateError('Test arrêté');
     }
     final rep = liaison.attendreLigne((l) => l.startsWith('OK LED') || l.startsWith('ERR LED'), const Duration(seconds: 3));
@@ -288,7 +288,9 @@ class Montage extends ChangeNotifier {
     } finally {
       try {
         await _led(0, 0, 0, 0);
-        await _led(1, 0, 255, 0); // retour à l'état normal : LED 1 verte = firmware en marche
+        final rendu = liaison.attendreLigne((l) => l.startsWith('OK LED') || l.startsWith('ERR LED'), const Duration(seconds: 3));
+        await liaison.envoyer('LED STATUT'); // retour à l'état normal : statut sur les LED 4 et 5
+        await rendu;
       } catch (_) {}
     }
     return (defauts.isEmpty, defauts.isEmpty ? null : defauts.join(' · '));

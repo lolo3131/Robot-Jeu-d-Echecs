@@ -39,7 +39,7 @@ Projet entièrement fait maison : bois, pièces imprimées en 3D, électronique 
 | **Électronique** | Commander et mesurer | ESP32, CNC shield et 2 DRV8825, MOSFET de l'électroaimant, 8 LED |
 | **Plateau et détection** | Savoir où sont les pièces | contreplaqué rainuré, 64 ampoules reed avec diodes, cases en bois de 51 mm |
 | **Pièces et habillage** | Jouer et habiller | pièces Art déco « Arches » aimantées, coins et baguettes, bouton logo |
-| **Logiciel** | Jouer | firmware ESP32 0.2.14, application Flutter Android et Mac, Stockfish |
+| **Logiciel** | Jouer | firmware ESP32 0.2.19, application Flutter Android et Mac, Stockfish |
 
 ## Schémas
 
@@ -140,7 +140,7 @@ Pièces imprimées en PLA, chacune avec un aimant Ø 8 × 2 et un Ø 8 × 3 empi
 | `pieces_echecs/` | Pièces d'échecs Art déco « Arches » (STL de chaque pièce, plateau de 16 pièces, bagues d'adaptation d'aimant) | v10 |
 | `bouton_logo/` | Bouton tournant en forme de logo (marche / arrêt, 34 mm), 2 pièces imprimées | version 2 pièces |
 | `electronique/` | Dossier de câblage (PDF), boîtier de diodes, scripts et notes du câblage, alimentation, LED, dépannage | V1 |
-| `firmware/` | Firmware ESP32 (`echecs_esp32.ino`), essais du planificateur de mouvement et de la matrice des cases | 0.2.14 |
+| `firmware/` | Firmware ESP32 (`echecs_esp32.ino`), essais du planificateur de mouvement et de la matrice des cases | 0.2.19 |
 | `app/` | Application Flutter (Mac pour l'atelier, Android pour l'application compagnon), script d'installation de Stockfish | 23/12, fonctionnelle |
 | `atelier_config/` | Profil de calibration et disposition de l'application d'atelier | courant |
 | `logo/` | Logo ÉCHECS (heaume « Q1f ») : SVG, PNG et fichiers d'impression | courant |

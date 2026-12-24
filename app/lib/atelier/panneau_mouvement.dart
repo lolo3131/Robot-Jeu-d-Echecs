@@ -135,6 +135,8 @@ class _PanneauMouvementState extends State<PanneauMouvement> {
                     FilledButton(
                         onPressed: libre ? () => _essayer(() => ex.sequence('Origine', ex.home)) : null,
                         child: const Text('HOME')),
+                    FilledButton.tonal(
+                        onPressed: libre ? () => _essayer(ex.ranger) : null, child: const Text('Rangement')),
                     OutlinedButton(onPressed: connecte ? ex.arreter : null, child: const Text('STOP')),
                   ]),
                   const SizedBox(height: 16),
@@ -615,6 +617,20 @@ class _PeintreTrajectoire extends CustomPainter {
     }
     // Mécanique : rails X, poutre Y et chariot portant l'électroaimant.
     Portique.dessiner(canvas, px, e, chariot, puissance);
+    // Point de rangement : position après HOME, à côté des micro-interrupteurs (réglage ORIGINE).
+    final rangement = px((27.25, -22));
+    final repere = Paint()
+      ..color = const Color(0xFF6FE08A)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+    canvas.drawCircle(rangement, 9, repere);
+    canvas.drawLine(rangement - const Offset(13, 0), rangement + const Offset(13, 0), repere);
+    canvas.drawLine(rangement - const Offset(0, 13), rangement + const Offset(0, 13), repere);
+    final nom = TextPainter(
+        text: const TextSpan(text: 'rangement', style: TextStyle(fontSize: 11, color: Color(0xFF6FE08A))),
+        textDirection: TextDirection.ltr)
+      ..layout();
+    nom.paint(canvas, rangement + const Offset(-20, -30));
   }
 
   @override

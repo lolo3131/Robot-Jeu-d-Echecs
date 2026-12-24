@@ -148,6 +148,19 @@ class Controleur extends ChangeNotifier {
     attente = null;
   }
 
+  /// Mode rangement : aimant coupé, chariot ramené aux micro-interrupteurs.
+  Future<bool> ranger() => essayer(() async {
+        if (!connecte) throw StateError('Échiquier non connecté');
+        attente = 'Rangement du chariot…';
+        notifyListeners();
+        try {
+          await executeur.ranger();
+          origineFaite = true;
+        } finally {
+          attente = null;
+        }
+      });
+
   Future<void> arretUrgence() async {
     await executeur.arreter();
     _moteurAttendu = false;
@@ -218,9 +231,11 @@ class Controleur extends ChangeNotifier {
         await cerveau.coupDuMoteur(executer: true);
       });
 
-  void pause() {
+  /// Pause : le chariot part en rangement, à côté des micro-interrupteurs.
+  Future<void> pause() async {
     _moteurAttendu = false;
     cerveau.enPause = true;
+    if (connecte && origineFaite && !executeur.enCours) await ranger();
   }
 
   Future<bool> reprendre() => essayer(() async {

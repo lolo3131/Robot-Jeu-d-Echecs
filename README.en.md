@@ -39,7 +39,7 @@ Entirely homemade: wood, 3D-printed parts, electronics built around an ESP32, fi
 | **Electronics** | Control and measure | ESP32, CNC shield and 2 DRV8825, electromagnet MOSFET, 8 LEDs |
 | **Board and sensing** | Know where the pieces are | grooved plywood, 64 reed switches with diodes, 51 mm wooden squares |
 | **Pieces and trim** | Play and dress up | magnetic Art Deco “Arches” pieces, corners and moldings, logo button |
-| **Software** | Play | ESP32 firmware 0.2.14, Flutter app for Android and Mac, Stockfish |
+| **Software** | Play | ESP32 firmware 0.2.19, Flutter app for Android and Mac, Stockfish |
 
 ## Schematics
 
@@ -140,7 +140,7 @@ Pieces printed in PLA, each with a stacked Ø 8 × 2 and Ø 8 × 3 magnet. Then 
 | `pieces_echecs/` | Art Deco “Arches” chess pieces (STL of each piece, 16-piece plate, magnet adapter rings) | v10 |
 | `bouton_logo/` | Logo-shaped rotary button (on/off, 34 mm), 2 printed parts | 2-part version |
 | `electronique/` | Wiring set (PDF), diode box, scripts and notes on wiring, power, LEDs, troubleshooting | V1 |
-| `firmware/` | ESP32 firmware (`echecs_esp32.ino`), tests of the motion planner and square matrix | 0.2.14 |
+| `firmware/` | ESP32 firmware (`echecs_esp32.ino`), tests of the motion planner and square matrix | 0.2.19 |
 | `app/` | Flutter app (Mac workshop, Android companion), Stockfish install script | December 23, working |
 | `atelier_config/` | Calibration profile and layout of the workshop app | current |
 | `logo/` | ÉCHECS logo (helmet “Q1f”): SVG, PNG and print files | current |

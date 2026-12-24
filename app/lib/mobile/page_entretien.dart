@@ -139,6 +139,14 @@ class _PageEntretienState extends State<PageEntretien> {
                       FilledButton(
                           onPressed: c.connecte && !c.occupe ? c.origine : null,
                           child: const Text('Mise à l\'origine')),
+                      FilledButton.tonal(
+                          onPressed: c.connecte && !c.occupe
+                              ? () {
+                                  setState(_oublierAimant);
+                                  c.ranger();
+                                }
+                              : null,
+                          child: const Text('Rangement')),
                       FilledButton(
                           style: FilledButton.styleFrom(
                               backgroundColor: Colors.red.shade700, foregroundColor: Colors.white),

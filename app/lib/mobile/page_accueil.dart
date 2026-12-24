@@ -29,6 +29,29 @@ class _PageAccueilState extends State<PageAccueil> {
     await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => PagePartie(controleur: c)));
   }
 
+  /// Avant de couper la liaison : propose de ranger le chariot, en vue du débranchement.
+  Future<void> _couper() async {
+    if (c.demonstration) {
+      await c.deconnecter();
+      return;
+    }
+    final ranger = await showDialog<bool>(
+      context: context,
+      builder: (d) => AlertDialog(
+        title: const Text('Ranger le chariot ?'),
+        content: const Text('Range le chariot avant de débrancher l\'échiquier.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(d), child: const Text('Annuler')),
+          TextButton(onPressed: () => Navigator.pop(d, false), child: const Text('Couper sans ranger')),
+          FilledButton(onPressed: () => Navigator.pop(d, true), child: const Text('Ranger et couper')),
+        ],
+      ),
+    );
+    if (ranger == null || !mounted) return;
+    if (ranger && !await c.ranger()) return; // rangement raté : on reste connecté, le message s'affiche
+    await c.deconnecter();
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.black,
@@ -64,7 +87,7 @@ class _PageAccueilState extends State<PageAccueil> {
                                   ? 'Échiquier connecté'
                                   : 'Échiquier non connecté')),
                       trailing: c.connecte
-                          ? TextButton(onPressed: c.occupe ? null : c.deconnecter, child: const Text('Couper'))
+                          ? TextButton(onPressed: c.occupe ? null : _couper, child: const Text('Couper'))
                           : FilledButton(onPressed: c.occupe ? null : c.connecter, child: const Text('Connecter')),
                     ),
                   ),
@@ -149,6 +172,14 @@ class _PageAccueilState extends State<PageAccueil> {
                         padding: EdgeInsets.symmetric(vertical: 14),
                         child: Text('Nouvelle partie', style: TextStyle(fontSize: 18))),
                   ),
+                  const SizedBox(height: 10),
+                  OutlinedButton.icon(
+                    onPressed: pret ? () => c.ranger() : null,
+                    icon: const Icon(Icons.inventory_2_outlined),
+                    label: const Text('Mode rangement'),
+                  ),
+                  const Text('Range le chariot avant de débrancher l\'échiquier.',
+                      textAlign: TextAlign.center, style: TextStyle(color: Colors.white60, fontSize: 12)),
                   const SizedBox(height: 24),
                   TextButton.icon(
                     onPressed: () => Navigator.of(context)
