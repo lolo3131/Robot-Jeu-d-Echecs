@@ -1,0 +1,29 @@
+# macOS / éditeurs
+.DS_Store
+.idea/
+*.iml
+
+# Python
+__pycache__/
+*.pyc
+
+# Fichiers générés
+build/
+.dart_tool/
+.flutter-plugins-dependencies
+local.properties
+*.elf
+*.map
+*.dill
+
+# Sauvegardes manuelles (l'historique est dans Git)
+*.sauve
+*.sauve-*
+
+# Anciennes versions conservées hors dépôt
+archives/
+
+# Binaire Stockfish, APK et journaux
+jniLibs/
+*.apk
+*.log

@@ -1,0 +1,34 @@
+{
+  "repere": "moteurs_gauche",
+  "vitesse": 60.0,
+  "a1": [
+    385.0,
+    33.0
+  ],
+  "h8": [
+    31.0,
+    369.0
+  ],
+  "h1": [
+    385.0,
+    377.0
+  ],
+  "a8": [
+    30.0,
+    19.0
+  ],
+  "prise": 100,
+  "maintien": 100,
+  "vitesse_charge": 30.0,
+  "profil_vitesse": true,
+  "vitesse_charge_max": 45.0,
+  "accel_charge": 90.0,
+  "deviation_virage": 0.7,
+  "accroche_ms": 200,
+  "lacher_ms": 150,
+  "forces": {
+    "P": 50
+  },
+  "force_par_piece": false,
+  "diametre_socle": 23.0
+}

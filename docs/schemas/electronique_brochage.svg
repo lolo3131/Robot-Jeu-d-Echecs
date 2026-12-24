@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="700" viewBox="0 0 960 700" font-family="Helvetica,Arial,sans-serif" font-size="14"><rect width="960" height="700" fill="#fff"/>
+<text x="20" y="30" font-size="19" text-anchor="start" fill="#222" font-weight="bold">Électronique : brochage de l’ESP32 (firmware 0.2.14)</text>
+<rect x="390" y="60" width="180" height="590" rx="6" fill="#eef1f4" stroke="#222" stroke-width="1.4"/>
+<text x="480" y="82" font-size="17" text-anchor="middle" fill="#222" font-weight="bold">ESP32</text>
+<text x="480" y="100" font-size="11" text-anchor="middle" fill="#777">antenne</text>
+<text x="480" y="640" font-size="11" text-anchor="middle" fill="#777">USB</text>
+<text x="402" y="130" font-size="14" text-anchor="start" fill="#222" font-weight="bold">EN</text>
+<text x="372" y="130" font-size="11" text-anchor="end" fill="#777">ligne 1</text>
+<polyline points="380,125 390,125" fill="none" stroke="#777" stroke-width="3"/>
+<rect x="90" y="112" width="225" height="27" rx="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
+<text x="202" y="130" font-size="14" text-anchor="middle" fill="#222">(reset)</text>
+<text x="402" y="164" font-size="14" text-anchor="start" fill="#222" font-weight="bold">36</text>
+<text x="372" y="164" font-size="11" text-anchor="end" fill="#777">ligne 2</text>
+<polyline points="380,159 390,159" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="146" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="164" font-size="14" text-anchor="middle" fill="#222">colonne h</text>
+<text x="402" y="198" font-size="14" text-anchor="start" fill="#222" font-weight="bold">39</text>
+<text x="372" y="198" font-size="11" text-anchor="end" fill="#777">ligne 3</text>
+<polyline points="380,193 390,193" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="180" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="198" font-size="14" text-anchor="middle" fill="#222">colonne g</text>
+<text x="402" y="232" font-size="14" text-anchor="start" fill="#222" font-weight="bold">34</text>
+<text x="372" y="232" font-size="11" text-anchor="end" fill="#777">ligne 4</text>
+<polyline points="380,227 390,227" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="214" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="232" font-size="14" text-anchor="middle" fill="#222">colonne f</text>
+<text x="402" y="266" font-size="14" text-anchor="start" fill="#222" font-weight="bold">35</text>
+<text x="372" y="266" font-size="11" text-anchor="end" fill="#777">ligne 5</text>
+<polyline points="380,261 390,261" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="248" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="266" font-size="14" text-anchor="middle" fill="#222">colonne e</text>
+<text x="402" y="300" font-size="14" text-anchor="start" fill="#222" font-weight="bold">32</text>
+<text x="372" y="300" font-size="11" text-anchor="end" fill="#777">ligne 6</text>
+<polyline points="380,295 390,295" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="282" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="300" font-size="14" text-anchor="middle" fill="#222">colonne d</text>
+<text x="402" y="334" font-size="14" text-anchor="start" fill="#222" font-weight="bold">33</text>
+<text x="372" y="334" font-size="11" text-anchor="end" fill="#777">ligne 7</text>
+<polyline points="380,329 390,329" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="316" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="334" font-size="14" text-anchor="middle" fill="#222">colonne c</text>
+<text x="402" y="368" font-size="14" text-anchor="start" fill="#222" font-weight="bold">25</text>
+<text x="372" y="368" font-size="11" text-anchor="end" fill="#777">ligne 8</text>
+<polyline points="380,363 390,363" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="350" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="368" font-size="14" text-anchor="middle" fill="#222">colonne b</text>
+<text x="402" y="402" font-size="14" text-anchor="start" fill="#222" font-weight="bold">26</text>
+<text x="372" y="402" font-size="11" text-anchor="end" fill="#777">ligne 9</text>
+<polyline points="380,397 390,397" fill="none" stroke="#1d7a55" stroke-width="3"/>
+<rect x="90" y="384" width="225" height="27" rx="6" fill="#fff" stroke="#1d7a55" stroke-width="1.4"/>
+<text x="202" y="402" font-size="14" text-anchor="middle" fill="#222">colonne a</text>
+<text x="402" y="436" font-size="14" text-anchor="start" fill="#222" font-weight="bold">27</text>
+<text x="372" y="436" font-size="11" text-anchor="end" fill="#777">ligne 10</text>
+<polyline points="380,431 390,431" fill="none" stroke="#777" stroke-width="3"/>
+<rect x="90" y="418" width="225" height="27" rx="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
+<text x="202" y="436" font-size="14" text-anchor="middle" fill="#222">fin de course X−</text>
+<text x="402" y="470" font-size="14" text-anchor="start" fill="#222" font-weight="bold">14</text>
+<text x="372" y="470" font-size="11" text-anchor="end" fill="#777">ligne 11</text>
+<polyline points="380,465 390,465" fill="none" stroke="#777" stroke-width="3"/>
+<rect x="90" y="452" width="225" height="27" rx="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
+<text x="202" y="470" font-size="14" text-anchor="middle" fill="#222">fin de course Y−</text>
+<text x="402" y="504" font-size="14" text-anchor="start" fill="#222" font-weight="bold">12</text>
+<text x="372" y="504" font-size="11" text-anchor="end" fill="#777">ligne 12</text>
+<polyline points="380,499 390,499" fill="none" stroke="#9a4a1c" stroke-width="3"/>
+<rect x="90" y="486" width="225" height="27" rx="6" fill="#fff" stroke="#9a4a1c" stroke-width="1.4"/>
+<text x="202" y="504" font-size="14" text-anchor="middle" fill="#222">PWM électroaimant (Q1)</text>
+<text x="402" y="538" font-size="14" text-anchor="start" fill="#222" font-weight="bold">13</text>
+<text x="372" y="538" font-size="11" text-anchor="end" fill="#777">ligne 13</text>
+<polyline points="380,533 390,533" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<rect x="90" y="520" width="225" height="27" rx="6" fill="#fff" stroke="#1f5fa8" stroke-width="1.4"/>
+<text x="202" y="538" font-size="14" text-anchor="middle" fill="#222">DIR moteur A</text>
+<text x="402" y="572" font-size="14" text-anchor="start" fill="#222" font-weight="bold">GND</text>
+<text x="372" y="572" font-size="11" text-anchor="end" fill="#777">ligne 14</text>
+<polyline points="380,567 390,567" fill="none" stroke="#777" stroke-width="3"/>
+<rect x="90" y="554" width="225" height="27" rx="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
+<text x="202" y="572" font-size="14" text-anchor="middle" fill="#222">masse</text>
+<text x="402" y="606" font-size="14" text-anchor="start" fill="#222" font-weight="bold">VIN</text>
+<text x="372" y="606" font-size="11" text-anchor="end" fill="#777">ligne 15</text>
+<polyline points="380,601 390,601" fill="none" stroke="#c0392b" stroke-width="3"/>
+<rect x="90" y="588" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="202" y="606" font-size="14" text-anchor="middle" fill="#222">+5 V</text>
+<text x="558" y="130" font-size="14" text-anchor="end" fill="#222" font-weight="bold">23</text>
+<polyline points="570,125 645,125" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="645" y="112" width="225" height="27" rx="6" fill="#fff" stroke="#1f5fa8" stroke-width="1.4"/>
+<text x="757" y="130" font-size="14" text-anchor="middle" fill="#222">STEP moteur A</text>
+<text x="558" y="164" font-size="14" text-anchor="end" fill="#222" font-weight="bold">22</text>
+<polyline points="570,159 645,159" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="645" y="146" width="225" height="27" rx="6" fill="#fff" stroke="#1f5fa8" stroke-width="1.4"/>
+<text x="757" y="164" font-size="14" text-anchor="middle" fill="#222">STEP moteur B</text>
+<text x="558" y="198" font-size="14" text-anchor="end" fill="#222" font-weight="bold">TX0</text>
+<polyline points="570,193 645,193" fill="none" stroke="#9a4a1c" stroke-width="2"/>
+<rect x="645" y="180" width="225" height="27" rx="6" fill="#fff" stroke="#9a4a1c" stroke-width="1.4"/>
+<text x="757" y="198" font-size="14" text-anchor="middle" fill="#222">données des 8 LED</text>
+<text x="558" y="232" font-size="14" text-anchor="end" fill="#222" font-weight="bold">RX0</text>
+<polyline points="570,227 645,227" fill="none" stroke="#777" stroke-width="2"/>
+<rect x="645" y="214" width="225" height="27" rx="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
+<text x="757" y="232" font-size="14" text-anchor="middle" fill="#222">libre</text>
+<text x="558" y="266" font-size="14" text-anchor="end" fill="#222" font-weight="bold">21</text>
+<polyline points="570,261 645,261" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="248" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="266" font-size="14" text-anchor="middle" fill="#222">rangée 1</text>
+<text x="558" y="300" font-size="14" text-anchor="end" fill="#222" font-weight="bold">19</text>
+<polyline points="570,295 645,295" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="282" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="300" font-size="14" text-anchor="middle" fill="#222">rangée 2</text>
+<text x="558" y="334" font-size="14" text-anchor="end" fill="#222" font-weight="bold">18</text>
+<polyline points="570,329 645,329" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="316" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="334" font-size="14" text-anchor="middle" fill="#222">rangée 3</text>
+<text x="558" y="368" font-size="14" text-anchor="end" fill="#222" font-weight="bold">5</text>
+<polyline points="570,363 645,363" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="350" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="368" font-size="14" text-anchor="middle" fill="#222">rangée 4</text>
+<text x="558" y="402" font-size="14" text-anchor="end" fill="#222" font-weight="bold">17</text>
+<polyline points="570,397 645,397" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="384" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="402" font-size="14" text-anchor="middle" fill="#222">rangée 5</text>
+<text x="558" y="436" font-size="14" text-anchor="end" fill="#222" font-weight="bold">16</text>
+<polyline points="570,431 645,431" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="418" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="436" font-size="14" text-anchor="middle" fill="#222">rangée 6</text>
+<text x="558" y="470" font-size="14" text-anchor="end" fill="#222" font-weight="bold">4</text>
+<polyline points="570,465 645,465" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="452" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="470" font-size="14" text-anchor="middle" fill="#222">rangée 7</text>
+<text x="558" y="504" font-size="14" text-anchor="end" fill="#222" font-weight="bold">2</text>
+<polyline points="570,499 645,499" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="486" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="504" font-size="14" text-anchor="middle" fill="#222">rangée 8</text>
+<text x="558" y="538" font-size="14" text-anchor="end" fill="#222" font-weight="bold">15</text>
+<polyline points="570,533 645,533" fill="none" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="645" y="520" width="225" height="27" rx="6" fill="#fff" stroke="#1f5fa8" stroke-width="1.4"/>
+<text x="757" y="538" font-size="14" text-anchor="middle" fill="#222">DIR moteur B</text>
+<text x="558" y="572" font-size="14" text-anchor="end" fill="#222" font-weight="bold">GND</text>
+<polyline points="570,567 645,567" fill="none" stroke="#777" stroke-width="2"/>
+<rect x="645" y="554" width="225" height="27" rx="6" fill="#fff" stroke="#777" stroke-width="1.4"/>
+<text x="757" y="572" font-size="14" text-anchor="middle" fill="#222">masse du shield</text>
+<text x="558" y="606" font-size="14" text-anchor="end" fill="#222" font-weight="bold">3V3</text>
+<polyline points="570,601 645,601" fill="none" stroke="#c0392b" stroke-width="2"/>
+<rect x="645" y="588" width="225" height="27" rx="6" fill="#fff" stroke="#c0392b" stroke-width="1.4"/>
+<text x="757" y="606" font-size="14" text-anchor="middle" fill="#222">3,3 V du shield</text>
+<text x="480" y="682" font-size="12" text-anchor="middle" fill="#222">Vert : nappe des colonnes (entrées, tirage 10 kΩ au 3,3 V). Rouge à droite : nappe des rangées (sorties à drain ouvert). Bleu : moteurs.</text>
+</svg>

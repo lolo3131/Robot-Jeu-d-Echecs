@@ -1,0 +1,8 @@
+# Analyse statique : règles par défaut de Dart (pas de paquet de règles supplémentaire).
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - macos/**
+  language:
+    strict-casts: true

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" font-family="Helvetica,Arial,sans-serif" font-size="14"><rect width="960" height="640" fill="#fff"/>
+<text x="20" y="30" font-size="19" text-anchor="start" fill="#222" font-weight="bold">Mécanique : principe (vue de dessus, hors échelle)</text>
+<rect x="40" y="70" width="540" height="500" rx="6" fill="#fbf7ef" stroke="#222" stroke-width="1.4"/>
+<rect x="150" y="135" width="360" height="360" rx="0" fill="none" stroke="#777" stroke-width="1" stroke-dasharray="6 4"/>
+<text x="422" y="155" font-size="12" text-anchor="middle" fill="#777">64 cases (8 × 51 mm)</text>
+<rect x="70" y="93" width="480" height="14" rx="6" fill="#d9dde2" stroke="#222" stroke-width="1.4"/>
+<rect x="70" y="523" width="480" height="14" rx="6" fill="#d9dde2" stroke="#222" stroke-width="1.4"/>
+<text x="440" y="86" font-size="12" text-anchor="middle" fill="#222">rail côté Noirs</text>
+<text x="440" y="556" font-size="12" text-anchor="middle" fill="#222">rail côté joueur (Blancs)</text>
+<rect x="262" y="80" width="76" height="40" rx="6" fill="#3b6fd1" stroke="#222" stroke-width="1.4"/>
+<rect x="262" y="510" width="76" height="40" rx="6" fill="#3b6fd1" stroke="#222" stroke-width="1.4"/>
+<rect x="275" y="100" width="10" height="430" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<rect x="315" y="100" width="10" height="430" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<text x="388" y="200" font-size="12" text-anchor="start" fill="#222">poutre (2 tubes)</text>
+<polyline points="385,196 327,196" fill="none" stroke="#777" stroke-width="1"/>
+<rect x="255" y="285" width="90" height="60" rx="6" fill="#3b6fd1" stroke="#222" stroke-width="1.4"/>
+<circle cx="300" cy="315" r="22" fill="#e8b04a" stroke="#222" stroke-width="1.5"/>
+<text x="352" y="320" font-size="13" text-anchor="start" fill="#222" font-weight="bold">chariot + électroaimant</text>
+<rect x="52" y="492" width="56" height="56" rx="6" fill="#444" stroke="#222" stroke-width="1.4"/>
+<circle cx="80" cy="520" r="13" fill="#d9dde2" stroke="#222" stroke-width="1.5"/>
+<text x="48" y="566" font-size="12" text-anchor="start" fill="#222">moteur A + cabestan</text>
+<rect x="52" y="82" width="56" height="56" rx="6" fill="#444" stroke="#222" stroke-width="1.4"/>
+<circle cx="80" cy="110" r="13" fill="#d9dde2" stroke="#222" stroke-width="1.5"/>
+<text x="48" y="76" font-size="12" text-anchor="start" fill="#222">moteur B + cabestan</text>
+<circle cx="560" cy="100" r="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<circle cx="560" cy="530" r="10" fill="#fff" stroke="#222" stroke-width="1.5"/>
+<text x="548" y="135" font-size="12" text-anchor="middle" fill="#222">poulies</text>
+<polyline points="360,450 480,450" fill="none" stroke="#222" stroke-width="2"/>
+<polygon points="480.0,450.0 470.8,446.1 470.8,453.9" fill="#222"/>
+<polygon points="360.0,450.0 369.2,453.9 369.2,446.1" fill="#222"/>
+<text x="420" y="440" font-size="12" text-anchor="middle" fill="#222">colonnes a → h</text>
+<polyline points="200,440 200,230" fill="none" stroke="#222" stroke-width="2"/>
+<polygon points="200.0,230.0 196.1,239.2 203.9,239.2" fill="#222"/>
+<polygon points="200.0,440.0 203.9,430.8 196.1,430.8" fill="#222"/>
+<text x="192" y="340" font-size="12" text-anchor="end" fill="#222">rangées 1 → 8</text>
+<text x="610" y="90" font-size="16" text-anchor="start" fill="#222" font-weight="bold">Coupe au droit d’une case</text>
+<rect x="690" y="150" width="110" height="60" rx="6" fill="#2b2b2b" stroke="#222" stroke-width="1.4"/>
+<text x="810" y="185" font-size="14" text-anchor="start" fill="#222">pièce</text>
+<rect x="705" y="210" width="80" height="22" rx="2" fill="#b9bec6" stroke="#222" stroke-width="1"/>
+<text x="810" y="226" font-size="12" text-anchor="start" fill="#222">aimants Ø 8 × 2 + Ø 8 × 3</text>
+<rect x="620" y="240" width="230" height="16" rx="0" fill="#b07a4a" stroke="#222" stroke-width="1"/>
+<text x="860" y="253" font-size="12" text-anchor="start" fill="#222">cases 2,25</text>
+<rect x="620" y="256" width="230" height="36" rx="0" fill="#e3c592" stroke="#222" stroke-width="1"/>
+<text x="860" y="280" font-size="12" text-anchor="start" fill="#222">plateau 5</text>
+<polyline points="700,262 792,262" fill="none" stroke="#9a4a1c" stroke-width="7"/>
+<text x="735" y="312" font-size="12" text-anchor="middle" fill="#222">reed + diode dans les rainures (dessous)</text>
+<rect x="710" y="330" width="70" height="44" rx="6" fill="#e8b04a" stroke="#222" stroke-width="1.4"/>
+<text x="810" y="356" font-size="14" text-anchor="start" fill="#222">électroaimant</text>
+<rect x="685" y="374" width="120" height="30" rx="6" fill="#3b6fd1" stroke="#222" stroke-width="1.4"/>
+<text x="810" y="394" font-size="14" text-anchor="start" fill="#222">chariot</text>
+<rect x="696" y="404" width="18" height="18" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<rect x="776" y="404" width="18" height="18" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<text x="810" y="418" font-size="12" text-anchor="start" fill="#222">tubes de la poutre</text>
+<text x="610" y="460" font-size="13" text-anchor="start" fill="#222" font-weight="bold">CoreXY à fils et cabestans (rayon 15 mm) :</text>
+<text x="610" y="480" font-size="13" text-anchor="start" fill="#222">• A et B dans le même sens : un axe</text>
+<text x="610" y="500" font-size="13" text-anchor="start" fill="#222">• A et B en sens opposés : l’autre axe</text>
+<text x="610" y="520" font-size="13" text-anchor="start" fill="#222">Poulies et galets sur roulements 693ZZ</text>
+<text x="610" y="540" font-size="13" text-anchor="start" fill="#222">Fins de course : X− (chariot), Y− (pied avant)</text>
+<text x="610" y="560" font-size="13" text-anchor="start" fill="#222">Zones d’attente des pièces prises : 2 × 8</text>
+</svg>

@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1500" viewBox="0 0 960 1500" font-family="Helvetica,Arial,sans-serif" font-size="14"><rect width="960" height="1500" fill="#fff"/>
+<text x="20" y="30" font-size="19" text-anchor="start" fill="#222" font-weight="bold">Deux moteurs fixes, deux fils : le chariot va partout</text>
+<text x="20" y="54" font-size="13" text-anchor="start" fill="#777">Vue de dessus, joueur en bas, hors échelle. Les deux fils sont à deux hauteurs différentes (dessinés décalés).</text>
+<g transform="translate(77,0)">
+<rect x="58" y="78" width="690" height="504" rx="6" fill="#fbf7ef" stroke="#bbb" stroke-width="1"/>
+<rect x="215" y="123" width="440" height="10" rx="0" fill="#d9dde2" stroke="#777" stroke-width="1"/>
+<rect x="215" y="527" width="440" height="10" rx="0" fill="#d9dde2" stroke="#777" stroke-width="1"/>
+<rect x="418" y="135" width="12" height="390" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<rect x="450" y="135" width="12" height="390" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<text x="472" y="250" font-size="12" text-anchor="start" fill="#222">poutre</text>
+<polyline points="435,305 435,145 690,145 690,550 90,550 90,430" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="170,430 170,515 435,515 435,355" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<polyline points="445,355 445,505 710,505 710,110 90,110 90,230" fill="none" stroke="#c0392b" stroke-width="3"/>
+<polyline points="170,230 170,155 445,155 445,305" fill="none" stroke="#c0392b" stroke-width="3"/>
+<circle cx="90" cy="110" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="90" cy="110" r="2" fill="#222"/>
+<circle cx="90" cy="550" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="90" cy="550" r="2" fill="#222"/>
+<circle cx="170" cy="155" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="170" cy="155" r="2" fill="#222"/>
+<circle cx="170" cy="515" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="170" cy="515" r="2" fill="#222"/>
+<circle cx="710" cy="110" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="710" cy="110" r="2" fill="#222"/>
+<circle cx="690" cy="550" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="690" cy="550" r="2" fill="#222"/>
+<circle cx="690" cy="145" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="690" cy="145" r="2" fill="#222"/>
+<circle cx="710" cy="505" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="710" cy="505" r="2" fill="#222"/>
+<circle cx="440" cy="150" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="440" cy="150" r="2" fill="#222"/>
+<circle cx="440" cy="510" r="9" fill="none" stroke="#222" stroke-width="1.5"/>
+<circle cx="440" cy="510" r="2" fill="#222"/>
+<circle cx="130" cy="230" r="40" fill="none" stroke="#c0392b" stroke-width="3"/>
+<circle cx="130" cy="230" r="27" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="130" y="234" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">M</text>
+<text x="218" y="228" font-size="14" text-anchor="start" fill="#c0392b" font-weight="bold">moteur B</text>
+<text x="218" y="246" font-size="12" text-anchor="start" fill="#c0392b">côté Noirs (cabestan)</text>
+<circle cx="130" cy="430" r="40" fill="none" stroke="#1f5fa8" stroke-width="3"/>
+<circle cx="130" cy="430" r="27" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="130" y="434" font-size="14" text-anchor="middle" fill="#222" font-weight="bold">M</text>
+<text x="218" y="428" font-size="14" text-anchor="start" fill="#1f5fa8" font-weight="bold">moteur A</text>
+<text x="218" y="446" font-size="12" text-anchor="start" fill="#1f5fa8">côté joueur (cabestan)</text>
+<rect x="398" y="302" width="84" height="56" rx="6" fill="#3b6fd1" stroke="#222" stroke-width="1.4"/>
+<circle cx="440" cy="330" r="20" fill="#e8b04a" stroke="#222" stroke-width="1.5"/>
+<text x="492" y="334" font-size="13" text-anchor="start" fill="#222" font-weight="bold">chariot + électroaimant</text>
+<text x="82" y="96" font-size="11" text-anchor="start" fill="#777">poulie de renvoi</text>
+<text x="714" y="96" font-size="11" text-anchor="end" fill="#777">poulie d’angle</text>
+</g>
+<text x="20" y="615" font-size="17" text-anchor="start" fill="#222" font-weight="bold">Ce qui bouge (flèches : sens de rotation et de défilement des fils)</text>
+<text x="235" y="648" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Les deux moteurs dans le MÊME sens</text>
+<text x="235" y="669" font-size="14" text-anchor="middle" fill="#1d7a55" font-weight="bold">le chariot glisse sur la poutre (vers la rangée 8)</text>
+<g transform="translate(-13.96,650.8) scale(0.62)">
+<rect x="58" y="78" width="690" height="504" rx="6" fill="#fbf7ef" stroke="#bbb" stroke-width="1.5"/>
+<rect x="215" y="123" width="440" height="10" rx="0" fill="#d9dde2" stroke="#777" stroke-width="1"/>
+<rect x="215" y="527" width="440" height="10" rx="0" fill="#d9dde2" stroke="#777" stroke-width="1"/>
+<rect x="418" y="135" width="12" height="390" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<rect x="450" y="135" width="12" height="390" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<polyline points="435,305 435,145" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="435.0,211.0 419.6,239.0 450.4,239.0" fill="#1f5fa8"/>
+<polyline points="435,145 690,145" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="576.5,145.0 548.5,129.6 548.5,160.4" fill="#1f5fa8"/>
+<polyline points="690,145 690,550" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="690.0,280.5 705.4,252.5 674.6,252.5" fill="#1f5fa8"/>
+<polygon points="690.0,450.6 705.4,422.6 674.6,422.6" fill="#1f5fa8"/>
+<polyline points="690,550 90,550" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="496.0,550.0 524.0,565.4 524.0,534.6" fill="#1f5fa8"/>
+<polygon points="244.0,550.0 272.0,565.4 272.0,534.6" fill="#1f5fa8"/>
+<polyline points="90,550 90,430" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="90.0,476.0 74.6,504.0 105.4,504.0" fill="#1f5fa8"/>
+<polyline points="170,430 170,515" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="170.0,486.5 185.4,458.5 154.6,458.5" fill="#1f5fa8"/>
+<polyline points="170,515 435,515" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="316.5,515.0 288.5,499.6 288.5,530.4" fill="#1f5fa8"/>
+<polyline points="435,515 435,355" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="435.0,421.0 419.6,449.0 450.4,449.0" fill="#1f5fa8"/>
+<polyline points="445,355 445,505" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="445.0,416.0 429.6,444.0 460.4,444.0" fill="#c0392b"/>
+<polyline points="445,505 710,505" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="563.5,505.0 591.5,520.4 591.5,489.6" fill="#c0392b"/>
+<polyline points="710,505 710,110" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="710.0,400.5 725.4,372.5 694.6,372.5" fill="#c0392b"/>
+<polygon points="710.0,234.6 725.4,206.6 694.6,206.6" fill="#c0392b"/>
+<polyline points="710,110 90,110" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="538.0,110.0 510.0,94.6 510.0,125.4" fill="#c0392b"/>
+<polygon points="277.6,110.0 249.6,94.6 249.6,125.4" fill="#c0392b"/>
+<polyline points="90,110 90,230" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="90.0,156.0 74.6,184.0 105.4,184.0" fill="#c0392b"/>
+<polyline points="170,230 170,155" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="170.0,206.5 185.4,178.5 154.6,178.5" fill="#c0392b"/>
+<polyline points="170,155 445,155" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="293.5,155.0 321.5,170.4 321.5,139.6" fill="#c0392b"/>
+<polyline points="445,155 445,305" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="445.0,216.0 429.6,244.0 460.4,244.0" fill="#c0392b"/>
+<circle cx="90" cy="110" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="90" cy="110" r="3" fill="#222"/>
+<circle cx="90" cy="550" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="90" cy="550" r="3" fill="#222"/>
+<circle cx="170" cy="155" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="170" cy="155" r="3" fill="#222"/>
+<circle cx="170" cy="515" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="170" cy="515" r="3" fill="#222"/>
+<circle cx="710" cy="110" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="710" cy="110" r="3" fill="#222"/>
+<circle cx="690" cy="550" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="690" cy="550" r="3" fill="#222"/>
+<circle cx="690" cy="145" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="690" cy="145" r="3" fill="#222"/>
+<circle cx="710" cy="505" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="710" cy="505" r="3" fill="#222"/>
+<circle cx="440" cy="150" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="440" cy="150" r="3" fill="#222"/>
+<circle cx="440" cy="510" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="440" cy="510" r="3" fill="#222"/>
+<circle cx="130" cy="230" r="40" fill="none" stroke="#c0392b" stroke-width="4"/>
+<circle cx="130" cy="230" r="27" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="130" y="240" font-size="30" text-anchor="middle" fill="#c0392b" font-weight="bold">B</text>
+<polyline points="177.51081856876152,263.2674333083607 174.10354600480179,267.66798680315065 170.29018548662185,271.72170841964174 166.10584892498193,275.39127309744003 161.58906403087158,278.6428929408346 156.78141956763196,281.44662832433687 151.72718241812288,283.7766635648737 146.4728899928275,285.6115446223552 141.0669217318396,286.9343766399645 135.559053646173,287.7329795052964 130.0,288.0 124.44094635382702,287.7329795052964 118.9330782681604,286.9343766399645 113.52711000717248,285.6115446223552 108.27281758187709,283.7766635648737 103.21858043236804,281.44662832433687 98.41093596912843,278.6428929408346 93.89415107501807,275.39127309744003 89.70981451337815,271.72170841964174 85.89645399519821,267.66798680315065 82.48918143123848,263.26743330836064" fill="none" stroke="#c0392b" stroke-width="6"/>
+<polygon points="75.6,253.4 78.6,280.7 100.2,265.5" fill="#c0392b"/>
+<circle cx="130" cy="430" r="40" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<circle cx="130" cy="430" r="27" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="130" y="440" font-size="30" text-anchor="middle" fill="#1f5fa8" font-weight="bold">A</text>
+<polyline points="82.48918143123848,396.7325666916393 85.8964539951982,392.33201319684935 89.70981451337816,388.2782915803582 93.89415107501806,384.60872690256 98.41093596912843,381.3571070591654 103.21858043236801,378.55337167566313 108.27281758187709,376.2233364351263 113.52711000717248,374.3884553776448 118.93307826816041,373.0656233600355 124.44094635382699,372.2670204947036 130.0,372.0 135.559053646173,372.2670204947036 141.0669217318396,373.0656233600355 146.4728899928275,374.3884553776448 151.72718241812288,376.2233364351263 156.78141956763199,378.55337167566313 161.58906403087155,381.3571070591654 166.10584892498193,384.60872690255997 170.29018548662185,388.2782915803582 174.10354600480179,392.33201319684935 177.51081856876152,396.7325666916393" fill="none" stroke="#1f5fa8" stroke-width="6"/>
+<polygon points="184.4,406.6 181.4,379.3 159.8,394.5" fill="#1f5fa8"/>
+<rect x="398" y="302" width="84" height="56" rx="6" fill="#3b6fd1" stroke="#222" stroke-width="1.4"/>
+<circle cx="440" cy="330" r="20" fill="#e8b04a" stroke="#222" stroke-width="1.5"/>
+<polyline points="515,390 515.0,238.0" fill="none" stroke="#1d7a55" stroke-width="13"/>
+<polygon points="515.0,219.0 495.2,255.0 534.8,255.0" fill="#1d7a55"/>
+</g>
+<text x="715" y="648" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">Les deux moteurs en sens CONTRAIRE</text>
+<text x="715" y="669" font-size="14" text-anchor="middle" fill="#1d7a55" font-weight="bold">la poutre avance (vers la colonne h)</text>
+<g transform="translate(466.04,650.8) scale(0.62)">
+<rect x="58" y="78" width="690" height="504" rx="6" fill="#fbf7ef" stroke="#bbb" stroke-width="1.5"/>
+<rect x="215" y="123" width="440" height="10" rx="0" fill="#d9dde2" stroke="#777" stroke-width="1"/>
+<rect x="215" y="527" width="440" height="10" rx="0" fill="#d9dde2" stroke="#777" stroke-width="1"/>
+<rect x="418" y="135" width="12" height="390" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<rect x="450" y="135" width="12" height="390" rx="0" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<polyline points="435,305 435,145" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="435.0,211.0 419.6,239.0 450.4,239.0" fill="#1f5fa8"/>
+<polyline points="435,145 690,145" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="576.5,145.0 548.5,129.6 548.5,160.4" fill="#1f5fa8"/>
+<polyline points="690,145 690,550" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="690.0,280.5 705.4,252.5 674.6,252.5" fill="#1f5fa8"/>
+<polygon points="690.0,450.6 705.4,422.6 674.6,422.6" fill="#1f5fa8"/>
+<polyline points="690,550 90,550" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="496.0,550.0 524.0,565.4 524.0,534.6" fill="#1f5fa8"/>
+<polygon points="244.0,550.0 272.0,565.4 272.0,534.6" fill="#1f5fa8"/>
+<polyline points="90,550 90,430" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="90.0,476.0 74.6,504.0 105.4,504.0" fill="#1f5fa8"/>
+<polyline points="170,430 170,515" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="170.0,486.5 185.4,458.5 154.6,458.5" fill="#1f5fa8"/>
+<polyline points="170,515 435,515" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="316.5,515.0 288.5,499.6 288.5,530.4" fill="#1f5fa8"/>
+<polyline points="435,515 435,355" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<polygon points="435.0,421.0 419.6,449.0 450.4,449.0" fill="#1f5fa8"/>
+<polyline points="445,355 445,505" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="445.0,444.0 460.4,416.0 429.6,416.0" fill="#c0392b"/>
+<polyline points="445,505 710,505" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="591.5,505.0 563.5,489.6 563.5,520.4" fill="#c0392b"/>
+<polyline points="710,505 710,110" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="710.0,372.5 694.6,400.5 725.4,400.5" fill="#c0392b"/>
+<polygon points="710.0,206.6 694.6,234.6 725.4,234.6" fill="#c0392b"/>
+<polyline points="710,110 90,110" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="510.0,110.0 538.0,125.4 538.0,94.6" fill="#c0392b"/>
+<polygon points="249.6,110.0 277.6,125.4 277.6,94.6" fill="#c0392b"/>
+<polyline points="90,110 90,230" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="90.0,184.0 105.4,156.0 74.6,156.0" fill="#c0392b"/>
+<polyline points="170,230 170,155" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="170.0,178.5 154.6,206.5 185.4,206.5" fill="#c0392b"/>
+<polyline points="170,155 445,155" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="321.5,155.0 293.5,139.6 293.5,170.4" fill="#c0392b"/>
+<polyline points="445,155 445,305" fill="none" stroke="#c0392b" stroke-width="4"/>
+<polygon points="445.0,244.0 460.4,216.0 429.6,216.0" fill="#c0392b"/>
+<circle cx="90" cy="110" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="90" cy="110" r="3" fill="#222"/>
+<circle cx="90" cy="550" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="90" cy="550" r="3" fill="#222"/>
+<circle cx="170" cy="155" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="170" cy="155" r="3" fill="#222"/>
+<circle cx="170" cy="515" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="170" cy="515" r="3" fill="#222"/>
+<circle cx="710" cy="110" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="710" cy="110" r="3" fill="#222"/>
+<circle cx="690" cy="550" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="690" cy="550" r="3" fill="#222"/>
+<circle cx="690" cy="145" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="690" cy="145" r="3" fill="#222"/>
+<circle cx="710" cy="505" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="710" cy="505" r="3" fill="#222"/>
+<circle cx="440" cy="150" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="440" cy="150" r="3" fill="#222"/>
+<circle cx="440" cy="510" r="9" fill="none" stroke="#222" stroke-width="2"/>
+<circle cx="440" cy="510" r="3" fill="#222"/>
+<circle cx="130" cy="230" r="40" fill="none" stroke="#c0392b" stroke-width="4"/>
+<circle cx="130" cy="230" r="27" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="130" y="240" font-size="30" text-anchor="middle" fill="#c0392b" font-weight="bold">B</text>
+<polyline points="82.48918143123848,263.26743330836064 85.89645399519821,267.66798680315065 89.70981451337815,271.72170841964174 93.89415107501807,275.39127309744003 98.41093596912843,278.6428929408346 103.21858043236804,281.44662832433687 108.27281758187709,283.7766635648737 113.52711000717248,285.6115446223552 118.9330782681604,286.9343766399645 124.44094635382702,287.7329795052964 130.0,288.0 135.559053646173,287.7329795052964 141.0669217318396,286.9343766399645 146.4728899928275,285.6115446223552 151.72718241812288,283.7766635648737 156.78141956763196,281.44662832433687 161.58906403087158,278.6428929408346 166.10584892498193,275.39127309744003 170.29018548662185,271.72170841964174 174.10354600480179,267.66798680315065 177.51081856876152,263.2674333083607" fill="none" stroke="#c0392b" stroke-width="6"/>
+<polygon points="184.4,253.4 159.8,265.5 181.4,280.7" fill="#c0392b"/>
+<circle cx="130" cy="430" r="40" fill="none" stroke="#1f5fa8" stroke-width="4"/>
+<circle cx="130" cy="430" r="27" fill="#eee" stroke="#222" stroke-width="1.5"/>
+<text x="130" y="440" font-size="30" text-anchor="middle" fill="#1f5fa8" font-weight="bold">A</text>
+<polyline points="82.48918143123848,396.7325666916393 85.8964539951982,392.33201319684935 89.70981451337816,388.2782915803582 93.89415107501806,384.60872690256 98.41093596912843,381.3571070591654 103.21858043236801,378.55337167566313 108.27281758187709,376.2233364351263 113.52711000717248,374.3884553776448 118.93307826816041,373.0656233600355 124.44094635382699,372.2670204947036 130.0,372.0 135.559053646173,372.2670204947036 141.0669217318396,373.0656233600355 146.4728899928275,374.3884553776448 151.72718241812288,376.2233364351263 156.78141956763199,378.55337167566313 161.58906403087155,381.3571070591654 166.10584892498193,384.60872690255997 170.29018548662185,388.2782915803582 174.10354600480179,392.33201319684935 177.51081856876152,396.7325666916393" fill="none" stroke="#1f5fa8" stroke-width="6"/>
+<polygon points="184.4,406.6 181.4,379.3 159.8,394.5" fill="#1f5fa8"/>
+<rect x="398" y="302" width="84" height="56" rx="6" fill="#3b6fd1" stroke="#222" stroke-width="1.4"/>
+<circle cx="440" cy="330" r="20" fill="#e8b04a" stroke="#222" stroke-width="1.5"/>
+<polyline points="495,330 637.0,330.0" fill="none" stroke="#1d7a55" stroke-width="13"/>
+<polygon points="656.0,330.0 620.0,310.2 620.0,349.8" fill="#1d7a55"/>
+</g>
+<text x="480" y="1040" font-size="13" text-anchor="middle" fill="#222">En inversant les deux moteurs, tout repart dans l’autre sens. Un seul moteur qui tourne : le chariot part en biais.</text>
+<g transform="translate(0,480)">
+<text x="20" y="625" font-size="17" text-anchor="start" fill="#222" font-weight="bold">La tension se règle sur le moteur : un cabestan en deux parties</text>
+<rect x="188" y="665" width="24" height="230" rx="2" fill="#c9ced4" stroke="#222" stroke-width="1"/>
+<text x="200" y="660" font-size="11" text-anchor="middle" fill="#777">arbre du moteur (méplat)</text>
+<rect x="105" y="690" width="190" height="12" rx="6" fill="#f3b35a" stroke="#222" stroke-width="1.4"/>
+<rect x="128" y="702" width="144" height="26" rx="6" fill="#fde1b8" stroke="#222" stroke-width="1.4"/>
+<rect x="105" y="728" width="190" height="12" rx="6" fill="#f3b35a" stroke="#222" stroke-width="1.4"/>
+<rect x="105" y="744" width="190" height="12" rx="6" fill="#8fa8d8" stroke="#222" stroke-width="1.4"/>
+<rect x="128" y="756" width="144" height="26" rx="6" fill="#cfdaf0" stroke="#222" stroke-width="1.4"/>
+<rect x="105" y="782" width="190" height="12" rx="6" fill="#8fa8d8" stroke="#222" stroke-width="1.4"/>
+<rect x="155" y="794" width="90" height="60" rx="6" fill="#8fa8d8" stroke="#222" stroke-width="1.4"/>
+<polyline points="128,715 272,715" fill="none" stroke="#222" stroke-width="2"/>
+<polyline points="128,769 272,769" fill="none" stroke="#222" stroke-width="2"/>
+<polyline points="272,715 375,715" fill="none" stroke="#222" stroke-width="2"/>
+<polyline points="128,769 40,769" fill="none" stroke="#222" stroke-width="2"/>
+<text x="382" y="715" font-size="12" text-anchor="start" fill="#222">brin du haut</text>
+<text x="382" y="731" font-size="11" text-anchor="start" fill="#777">(poulie intérieure)</text>
+<text x="35" y="761" font-size="12" text-anchor="start" fill="#222">brin du bas</text>
+<text x="12" y="785" font-size="11" text-anchor="start" fill="#777">(poulie extérieure)</text>
+<rect x="144" y="682" width="8" height="66" rx="1" fill="#666" stroke="#222" stroke-width="1"/>
+<rect x="140" y="682" width="16" height="8" rx="1" fill="#666" stroke="#222" stroke-width="1"/>
+<rect x="248" y="682" width="8" height="66" rx="1" fill="#666" stroke="#222" stroke-width="1"/>
+<rect x="244" y="682" width="16" height="8" rx="1" fill="#666" stroke="#222" stroke-width="1"/>
+<rect x="212" y="818" width="48" height="12" rx="1" fill="#666" stroke="#222" stroke-width="1"/>
+<text x="305" y="694" font-size="13" text-anchor="start" fill="#222" font-weight="bold">BAGUE (libre sur l’arbre)</text>
+<text x="305" y="745" font-size="12" text-anchor="start" fill="#222">2 vis M2 dans des lumières en arc</text>
+<text x="305" y="790" font-size="13" text-anchor="start" fill="#222" font-weight="bold">MOYEU (fixé sur l’arbre)</text>
+<text x="305" y="828" font-size="12" text-anchor="start" fill="#222">vis sans tête M3 sur le méplat</text>
+<text x="550" y="665" font-size="15" text-anchor="start" fill="#222" font-weight="bold">Montage et réglage</text>
+<text x="550" y="687" font-size="13" text-anchor="start" fill="#222">1. Couper chaque fil en 2 brins.</text>
+<text x="550" y="709" font-size="13" text-anchor="start" fill="#222">2. Pincer un bout de chaque brin sur le chariot.</text>
+<text x="550" y="731" font-size="13" text-anchor="start" fill="#222">3. Nouer l’autre bout dans sa gorge, 4 tours ½,</text>
+<text x="550" y="753" font-size="13" text-anchor="start" fill="#222">    chariot au milieu de la course. Vu de dessus,</text>
+<text x="550" y="775" font-size="13" text-anchor="start" fill="#222">    de la poulie au nœud : B = bas anti-horaire,</text>
+<text x="550" y="797" font-size="13" text-anchor="start" fill="#222">    haut horaire ; A = l’inverse.</text>
+<text x="550" y="819" font-size="13" text-anchor="start" fill="#222">4. Poutre en butée, côté moteurs.</text>
+<text x="550" y="841" font-size="13" text-anchor="start" fill="#222">5. Desserrer les 2 vis M2, tenir le moyeu,</text>
+<text x="550" y="863" font-size="13" text-anchor="start" fill="#222">    tourner la bague pour enrouler son brin</text>
+<text x="550" y="885" font-size="13" text-anchor="start" fill="#222">    (environ 10 N), resserrer :</text>
+<text x="550" y="907" font-size="13" text-anchor="start" fill="#222">    B sens horaire, A anti-horaire.</text>
+<text x="550" y="929" font-size="13" text-anchor="start" fill="#222">Plage : 96°, soit 25 mm de fil.</text>
+<text x="550" y="951" font-size="13" text-anchor="start" fill="#222">Retendre après quelques heures.</text>
+<text x="20" y="1000" font-size="13" text-anchor="start" fill="#222">Longueur de chaque fil constante sur toute la course : la tension ne change pas quand le chariot bouge.</text>
+</g>
+</svg>

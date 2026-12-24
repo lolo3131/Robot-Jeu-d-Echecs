@@ -1,0 +1,27 @@
+name: echecs
+description: "ECHECS — appli compagnon de l'échiquier connecté."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  universal_ble: ^3.4.2
+  crypto: ^3.0.3
+  chess: ^0.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/heaume.png
+    - assets/heaume_fond_noir.png
+    - assets/heaume_blanc.png
+    - assets/titre_echecs.png
+    - assets/profil_defaut.json
