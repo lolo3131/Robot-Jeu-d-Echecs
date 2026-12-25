@@ -16,6 +16,8 @@ Un vrai échiquier en bois sur lequel **les pièces de l'adversaire se déplacen
 
 Projet entièrement fait maison : bois, pièces imprimées en 3D, électronique autour d'un ESP32, firmware et applications.
 
+<p align="center"><a href="docs/video/ECHECS_video.mp4"><img src="docs/video/ECHECS_apercu.gif" width="560" alt="Aperçu animé : l'échiquier en action"></a><br><a href="docs/video/ECHECS_video.mp4">▶ Voir la vidéo avec le son (18 s)</a></p>
+
 ![Une pièce Art déco sur l'échiquier](docs/images/echiquier_piece.jpg)
 
 *État au 23/12/2026 : le code est fonctionnel. Ce dépôt ne contient que les dernières versions utilisées.*

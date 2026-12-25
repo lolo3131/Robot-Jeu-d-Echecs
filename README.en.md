@@ -16,6 +16,8 @@ A real wooden chessboard on which **your opponent's pieces move by themselves**.
 
 Entirely homemade: wood, 3D-printed parts, electronics built around an ESP32, firmware and apps. The apps and detailed notes are in French.
 
+<p align="center"><a href="docs/video/ECHECS_video.mp4"><img src="docs/video/ECHECS_apercu.gif" width="560" alt="Animated preview: the chessboard in action"></a><br><a href="docs/video/ECHECS_video.mp4">▶ Watch the video with sound (18 s, captions in French)</a></p>
+
 ![An Art Deco piece on the chessboard](docs/images/echiquier_piece.jpg)
 
 *Status as of December 23, 2026: the code works. This repository only holds the latest versions in use.*
