@@ -4,6 +4,8 @@
 
 # Robot-Jeu-d-Echecs : échiquier connecté « ÉCHECS »
 
+> 🆕 **Dernière version : [V1.2](../../releases/tag/V1.2)** (29/12/2026). Jouez en ligne sur Lichess : le robot déplace les pièces de votre adversaire.
+
 **Joyeux Noël !**
 
 Tout est parti d’une idée simple : offrir un cadeau à un fils passionné d’échecs. Le bois, la soudure et les essais viennent de la main humaine ; les calculs, le code et les schémas, de l’intelligence artificielle. Chacun a corrigé l’autre, et en moins de deux mois, l’échiquier a pris vie. L’humain déteste les échecs, et c’est une réussite.

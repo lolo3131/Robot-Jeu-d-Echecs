@@ -4,6 +4,8 @@
 
 # Robot-Jeu-d-Echecs: the “ÉCHECS” connected chessboard
 
+> 🆕 **Latest version: [V1.2](../../releases/tag/V1.2)** (December 29, 2026). Play online on Lichess: the robot moves your opponent’s pieces.
+
 **Merry Christmas!**
 
 It all started with a simple idea: a present for a son who loves chess. The woodwork, soldering and testing come from human hands; the calculations, code and schematics from artificial intelligence. Each corrected the other, and in less than two months the chessboard came to life. The human hates chess, and it is a success.
