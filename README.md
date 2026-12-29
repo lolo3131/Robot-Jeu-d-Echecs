@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Français</strong> · <a href="README.en.md">English (US)</a></p>
 
-# Robot-Jeu-d-Echecs : échiquier connecté « ÉCHECS »
+# Échiquier connecté
 
 > 🆕 **Dernière version : [V1.2](../../releases/tag/V1.2)** (29/12/2026). Jouez en ligne sur Lichess : le robot déplace les pièces de votre adversaire.
 

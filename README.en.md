@@ -2,7 +2,7 @@
 
 <p align="center"><a href="README.md">Français</a> · <strong>English (US)</strong></p>
 
-# Robot-Jeu-d-Echecs: the “ÉCHECS” connected chessboard
+# Connected chessboard
 
 > 🆕 **Latest version: [V1.2](../../releases/tag/V1.2)** (December 29, 2026). Play online on Lichess: the robot moves your opponent’s pieces.
 
