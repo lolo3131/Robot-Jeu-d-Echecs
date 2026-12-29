@@ -48,7 +48,7 @@ class Etape {
       };
 }
 
-enum ModeJeu { deuxJoueurs, contreMoteur }
+enum ModeJeu { deuxJoueurs, contreMoteur, enLigne }
 
 /// Fin de partie que les règles du plateau ne voient pas : temps écoulé ou nulle convenue.
 class FinPartie {
@@ -165,7 +165,57 @@ class Cerveau extends ChangeNotifier {
   /// Coup conseillé par Stockfish pour la position [_indiceFen].
   CoupLegal? _indice;
   String? _indiceFen;
-  CoupLegal? get indice => _indiceFen == fen ? _indice : null;
+  CoupLegal? get indice => _indiceFen == fen && !aidesInterdites ? _indice : null;
+
+  /// Une partie en ligne est en cours : aucune aide de Stockfish (règle de Lichess contre la triche),
+  /// ni évaluation sur les LED ou l'écran, ni indice, ni coup du moteur.
+  bool get aidesInterdites => _partieEnLigne;
+  bool _partieEnLigne = false;
+  bool get partieEnLigne => _partieEnLigne;
+
+  set partieEnLigne(bool v) {
+    if (v == _partieEnLigne) return;
+    _partieEnLigne = v;
+    if (v) {
+      _indice = null;
+      _indiceFen = null;
+      leds.evaluationCp = null;
+    }
+    leds.optionsChangees();
+    notifyListeners();
+  }
+
+  /// Limite les coups lus à la main (en ligne : pas ceux de l'adversaire, sauf celui qu'il a joué).
+  bool Function(CoupLegal coup)? coupMainAdmis;
+
+  /// Un pion posé à la main sur la dernière rangée : au joueur de dire quelle pièce il prend.
+  List<CoupLegal> promotionsAChoisir = const [];
+
+  /// Choix de la pièce de promotion après un coup lu sur les capteurs.
+  void choisirPromotion(CoupLegal coup) {
+    if (!promotionsAChoisir.any((c) => c.san == coup.san)) return;
+    promotionsAChoisir = const [];
+    _appliquerCoupMain(coup);
+  }
+
+  /// Après une promotion jouée par le robot : la pièce que le joueur doit poser, et sa case.
+  (String, String)? get promotionAPoser {
+    final vers = dernierVers;
+    if (coups.isEmpty || vers == null || !coups.last.contains('=') || !casesEnEcart.contains(vers)) return null;
+    final p = plateau(fen)[vers];
+    return p == null ? null : (_nom(p), vers);
+  }
+
+  /// Fin décidée ailleurs (partie en ligne : abandon, temps, nulle acceptée…).
+  void terminerPartie(FinPartie f) {
+    fin = f;
+    promotionsAChoisir = const [];
+    journal.info(f.texte);
+    notifyListeners();
+  }
+
+  /// Un coup joué à la main attend la confirmation des capteurs.
+  bool get enConfirmation => _confirmation != null;
 
   /// La partie est finie, par les règles ou par la pendule.
   bool get terminee => partie.game_over || fin != null;
@@ -242,10 +292,10 @@ class Cerveau extends ChangeNotifier {
   }
 
   Future<void> demanderIndice() async {
-    if (terminee || !moteur.installe) return;
+    if (terminee || !moteur.installe || aidesInterdites) return;
     final f = fen;
     final uci = await moteur.meilleurCoup(f, niveau: 20);
-    if (fen != f) return;
+    if (fen != f || aidesInterdites) return;
     _indice = trouverCoup(uci);
     _indiceFen = f;
     notifyListeners();
@@ -278,7 +328,7 @@ class Cerveau extends ChangeNotifier {
     fin = null;
     _indice = null;
     _evaluerCapteurs(force: true);
-    _demarrerPendule(reglages.cadence, reglages.secondesParCoup, reglages.minutes, reglages.increment);
+    _penduleDesReglages();
     leds.lancer();
     if (miseEnPlaceAFaire) journal.erreur('Placer les pièces avant de jouer : ${casesEnEcart.join(', ')}');
     notifyListeners();
@@ -308,6 +358,10 @@ class Cerveau extends ChangeNotifier {
         if (pieces[s] != null) pieces[s] == pieces[s]!.toUpperCase()
     };
   }
+
+  /// En ligne, les temps sont ceux de Lichess : la pendule locale reste arrêtée.
+  void _penduleDesReglages() => _demarrerPendule(aidesInterdites ? Cadence.aucune : reglages.cadence,
+      reglages.secondesParCoup, reglages.minutes, reglages.increment);
 
   void _demarrerPendule(Cadence cadence, int secondes, int minutes, int increment) {
     pendule.demarrer(
@@ -441,12 +495,18 @@ class Cerveau extends ChangeNotifier {
     return liste;
   }
 
+  /// Une position posée sur place après une partie en ligne redevient une partie ordinaire.
+  void _quitterModeEnLigne() {
+    if (partieEnLigne || mode != ModeJeu.enLigne) return;
+    mode = ModeJeu.deuxJoueurs;
+    coupMainAdmis = null;
+  }
+
   void nouvellePartie({bool synchroniserSimule = true}) {
+    _quitterModeEnLigne();
     partie = ch.Chess();
     _apresChangement();
-    if (partieLancee) {
-      _demarrerPendule(reglages.cadence, reglages.secondesParCoup, reglages.minutes, reglages.increment);
-    }
+    if (partieLancee) _penduleDesReglages();
     if (synchroniserSimule) _synchroniserSimule();
     journal.info('Nouvelle partie');
   }
@@ -454,6 +514,7 @@ class Cerveau extends ChangeNotifier {
   bool chargerFen(String f, {bool synchroniserSimule = true}) {
     final p = ch.Chess();
     if (!p.load(f.trim())) return false;
+    _quitterModeEnLigne();
     partie = p;
     _apresChangement();
     if (synchroniserSimule) _synchroniserSimule();
@@ -464,9 +525,15 @@ class Cerveau extends ChangeNotifier {
   bool chargerPgn(String pgn, {bool synchroniserSimule = true}) {
     final p = ch.Chess();
     if (!p.load_pgn(pgn)) return false;
+    _quitterModeEnLigne();
     partie = p;
     _apresChangement();
-    coups.addAll(partie.san_moves().whereType<String>());
+    // san_moves() rend des lignes « 1. e4 e5 » : on ne garde que les coups, un par un.
+    coups.addAll([
+      for (final ligne in partie.san_moves().whereType<String>())
+        for (final m in ligne.split(' '))
+          if (m.isNotEmpty && !m.endsWith('.')) m,
+    ]);
     if (synchroniserSimule) _synchroniserSimule();
     journal.info('Partie chargée : ${coups.length} demi-coups');
     return true;
@@ -479,6 +546,7 @@ class Cerveau extends ChangeNotifier {
     dernierVers = null;
     dernierPlan = [];
     rangement.fillRange(0, rangement.length, null);
+    promotionsAChoisir = const [];
     _capteursSynchronises = false;
     arriveeNonDetectee = {};
     _casesLevees.clear();
@@ -498,13 +566,6 @@ class Cerveau extends ChangeNotifier {
   CoupLegal? trouverCoup(String texte) {
     final legaux = coupsLegaux();
     final t = texte.trim();
-    if (langue != Langue.fr) {
-      final dit = comprendre(t, [for (final c in legaux) (san: c.san, de: c.de, vers: c.vers, piece: c.piece)], langue: langue);
-      if (dit.san != null) return legaux.firstWhere((c) => c.san == dit.san);
-    }
-    for (final c in legaux) {
-      if (c.san == t || c.san.replaceAll(RegExp(r'[+#]'), '') == t.replaceAll(RegExp(r'[+#]'), '')) return c;
-    }
     final uci = RegExp(r'^([a-h][1-8])([a-h][1-8])([qrbn])?$').firstMatch(t.toLowerCase());
     if (uci != null) {
       final promo = uci.group(3)?.toUpperCase();
@@ -513,6 +574,13 @@ class Cerveau extends ChangeNotifier {
           c.vers == uci.group(2) &&
           (promo == null ? !c.san.contains('=') || c.san.contains('=Q') : c.san.contains('=$promo')));
       if (candidats.isNotEmpty) return candidats.first;
+    }
+    if (langue != Langue.fr) {
+      final dit = comprendre(t, [for (final c in legaux) (san: c.san, de: c.de, vers: c.vers, piece: c.piece)], langue: langue);
+      if (dit.san != null) return legaux.firstWhere((c) => c.san == dit.san);
+    }
+    for (final c in legaux) {
+      if (c.san == t || c.san.replaceAll(RegExp(r'[+#]'), '') == t.replaceAll(RegExp(r'[+#]'), '')) return c;
     }
     return _depuisFrancais(t, legaux);
   }
@@ -584,6 +652,7 @@ class Cerveau extends ChangeNotifier {
     }
     final avant = fen;
     if (!partie.move(c.san)) throw StateError('Coup refusé : ${c.san}');
+    promotionsAChoisir = const [];
     coups.add(c.san);
     dernierDe = c.de;
     dernierVers = c.vers;
@@ -715,12 +784,14 @@ class Cerveau extends ChangeNotifier {
   }
 
   Future<CoupLegal> coupDuMoteur({required bool executer}) async {
+    if (aidesInterdites) throw StateError('Pas de Stockfish pendant une partie en ligne');
     if (!moteur.installe) throw StateError('Stockfish non installé');
     journal.info('Stockfish réfléchit (niveau $niveau)…');
     robotJoueBlanc = traitAuxBlancs;
     notifyListeners();
     try {
       final uci = await moteur.meilleurCoup(fen, niveau: niveau);
+      if (aidesInterdites) throw StateError('Pas de Stockfish pendant une partie en ligne');
       journal.info('Stockfish propose $uci');
       return await jouer(uci, executer: executer, annoncer: true);
     } finally {
@@ -895,6 +966,7 @@ class Cerveau extends ChangeNotifier {
 
   /// Le plateau doit de nouveau correspondre à la position avant d'accepter un coup.
   void resynchroniser() {
+    promotionsAChoisir = const [];
     _capteursSynchronises = false;
     _casesLevees.clear();
     arriveeNonDetectee = {};
@@ -991,6 +1063,12 @@ class Cerveau extends ChangeNotifier {
     if (_pause || fin != null) return;
     final capteurs = _occupation(liaison.casesRecues);
     final attendues = plateau(fen).keys.toSet();
+    if (promotionsAChoisir.isNotEmpty) {
+      // Tant que le pion reste posé, on attend le choix ; sinon le coup est abandonné.
+      final apres = plateau(promotionsAChoisir.first.fenApres).keys.toSet();
+      if (apres.length == capteurs.length && apres.containsAll(capteurs)) return;
+      promotionsAChoisir = const [];
+    }
     // La pièce recentrée (ou jouée ensuite) efface l'alerte d'arrivée.
     arriveeNonDetectee = arriveeNonDetectee.difference(capteurs);
     if (capteurs.length == attendues.length && capteurs.containsAll(attendues)) {
@@ -1010,7 +1088,12 @@ class Cerveau extends ChangeNotifier {
     }
     // Un coup joué à la main donne-t-il exactement ces capteurs ?
     _casesLevees.addAll(attendues.difference(capteurs));
-    for (final c in coupsLegaux()) {
+    final admis = coupMainAdmis;
+    final legaux = [
+      for (final c in coupsLegaux())
+        if (admis == null || admis(c)) c
+    ];
+    for (final c in legaux) {
       // Prise : la pièce prise doit d'abord avoir été retirée de la case d'arrivée.
       if (attendues.contains(c.vers) && !_casesLevees.contains(c.vers)) continue;
       final apres = plateau(c.fenApres).keys.toSet();
@@ -1022,16 +1105,18 @@ class Cerveau extends ChangeNotifier {
           _confirmer();
           return;
         }
-        journal.info('Coup joué à la main détecté : ${c.san}');
-        _casesLevees.clear();
-        partie.move(c.san);
-        coups.add(c.san);
-        dernierDe = c.de;
-        dernierVers = c.vers;
-        etatCapteurs = 'conforme à la partie';
-        casesEnEcart = {};
-        notifyListeners();
-        _peutEtreAuMoteur();
+        final choix = [
+          for (final x in legaux)
+            if (x.de == c.de && x.vers == c.vers) x
+        ];
+        if (choix.length > 1) {
+          promotionsAChoisir = choix;
+          etatCapteurs = 'choisir la pièce de la promotion';
+          casesEnEcart = {};
+          notifyListeners();
+          return;
+        }
+        _appliquerCoupMain(c);
         return;
       }
     }
@@ -1040,6 +1125,19 @@ class Cerveau extends ChangeNotifier {
         ? 'pièce du robot non détectée en ${arriveeNonDetectee.join(', ')} : la recentrer'
         : 'en cours ou anomalie : ${casesEnEcart.join(', ')}';
     notifyListeners();
+  }
+
+  void _appliquerCoupMain(CoupLegal c) {
+    journal.info('Coup joué à la main détecté : ${c.san}');
+    _casesLevees.clear();
+    partie.move(c.san);
+    coups.add(c.san);
+    dernierDe = c.de;
+    dernierVers = c.vers;
+    etatCapteurs = 'conforme à la partie';
+    casesEnEcart = {};
+    notifyListeners();
+    _peutEtreAuMoteur();
   }
 
   void _peutEtreAuMoteur() {
@@ -1069,7 +1167,12 @@ class Cerveau extends ChangeNotifier {
           'tourne': penduleTourne,
         },
         'reglages': reglages.versJson(),
-        'mode': mode == ModeJeu.contreMoteur ? 'contre_moteur' : 'deux_joueurs',
+        'mode': switch (mode) {
+          ModeJeu.contreMoteur => 'contre_moteur',
+          ModeJeu.enLigne => 'en_ligne',
+          ModeJeu.deuxJoueurs => 'deux_joueurs',
+        },
+        'promotion_a_choisir': [for (final c in promotionsAChoisir) c.san],
         'moteur_avec_les_noirs': moteurAvecLesNoirs,
         'niveau': niveau,
         'stockfish_installe': moteur.installe,

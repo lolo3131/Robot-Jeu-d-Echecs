@@ -1,5 +1,8 @@
 package fr.laurent.echecs
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.view.WindowManager
@@ -62,8 +65,20 @@ class MainActivity : FlutterActivity() {
                         mapOf(
                             "fichiers" to filesDir.absolutePath,
                             "natif" to applicationInfo.nativeLibraryDir,
+                            // Jamais sauvegardé ni transféré vers un autre téléphone : accès Lichess.
+                            "prive" to noBackupFilesDir.absolutePath,
                         )
                     )
+                } else if (call.method == "ouvrirPage") {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(call.argument<String>("adresse"))))
+                        result.success(true)
+                    } catch (e: ActivityNotFoundException) {
+                        result.success(false)
+                    }
+                } else if (call.method == "retour") {
+                    result.success(RetourLichessActivity.adresse)
+                    RetourLichessActivity.adresse = null
                 } else if (call.method == "dire") {
                     dire(call.argument<String>("texte") ?: "", call.argument<String>("langue") ?: "fr-FR", result)
                 } else {

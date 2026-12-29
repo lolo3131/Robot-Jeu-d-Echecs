@@ -3,6 +3,7 @@ import 'package:flutter/material.dart' hide Text;
 import '../atelier/cerveau.dart';
 import '../commun/affichage_jeu.dart';
 import '../commun/commande_vocale.dart';
+import '../commun/panneau_lichess.dart';
 import 'controleur.dart';
 import 'page_partie_logique.dart';
 import 'page_reglages.dart';
@@ -22,11 +23,17 @@ class PagePartie extends StatelessWidget {
   (String, Color) _consigne() {
     final p = cerveau.partie;
     final trait = cerveau.traitAuxBlancs ? 'blancs' : 'noirs';
+    final enLigne = c.enLigne ? c.jeu.partie : null;
     if (cerveau.fin != null) return (cerveau.fin!.texte, Colors.amber);
+    if (enLigne != null && !enLigne.enCours) return (enLigne.texteFin, Colors.amber);
     if (!c.connecte) return ('Liaison perdue avec l\'échiquier', Colors.redAccent);
     if (c.attente != null) return (c.attente!, Colors.orangeAccent);
+    if (enLigne != null && !enLigne.recue) return ('Connexion à la partie…', Colors.orangeAccent);
     if (cerveau.enPause) return ('Partie en pause', Colors.orangeAccent);
     if (c.executeur.enCours) return (c.executeur.etape ?? 'Le robot joue…', Colors.orangeAccent);
+    if (cerveau.promotionsAChoisir.isNotEmpty) return ('Choisir la pièce de la promotion', Colors.orangeAccent);
+    final aPoser = cerveau.promotionAPoser;
+    if (aPoser != null) return ('Poser en ${aPoser.$2} : ${aPoser.$1}', Colors.redAccent);
     if (cerveau.miseEnPlaceAFaire) {
       return ('Placer les pièces : cases ${(cerveau.casesEnEcart.toList()..sort()).join(', ')}', Colors.redAccent);
     }
@@ -37,6 +44,11 @@ class PagePartie extends StatelessWidget {
       return ('Échec et mat : victoire des ${cerveau.traitAuxBlancs ? 'noirs' : 'blancs'}', Colors.amber);
     }
     if (p.game_over) return ('Partie nulle', Colors.amber);
+    if (enLigne != null) {
+      if (cerveau.traitAuxBlancs != enLigne.jeSuisBlanc) return ('En attente de l\'adversaire…', Colors.orangeAccent);
+      if (p.in_check) return ('Échec ! À vous de jouer', Colors.redAccent);
+      return ('À vous de jouer', Colors.lightGreenAccent);
+    }
     if (cerveau.robotJoueBlanc != null) return ('L\'ordinateur réfléchit…', Colors.orangeAccent);
     if (cerveau.pendule.tombe == cerveau.traitAuxBlancs) return ('Temps dépassé : aux $trait de jouer', Colors.redAccent);
     if (p.in_check) return ('Échec ! Aux $trait de jouer', Colors.redAccent);
@@ -77,8 +89,9 @@ class PagePartie extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-          listenable: c,
+          listenable: Listenable.merge([c, c.jeu]),
           builder: (context, _) {
+            final enLigne = c.enLigne ? c.jeu.partie : null;
             final (texte, couleur) = _consigne();
             final fini = cerveau.terminee;
             final r = cerveau.reglages;
@@ -91,7 +104,11 @@ class PagePartie extends StatelessWidget {
               },
               child: Scaffold(
               appBar: AppBar(
-                title: Text(cerveau.mode == ModeJeu.contreMoteur ? 'Niveau ${cerveau.niveau}' : 'Deux joueurs'),
+                title: Text(enLigne != null
+                    ? 'Lichess : ${enLigne.adversaire}'
+                    : cerveau.mode == ModeJeu.contreMoteur
+                        ? 'Niveau ${cerveau.niveau}'
+                        : 'Deux joueurs'),
                 actions: [
                   IconButton(
                     tooltip: tr('Réglages'),
@@ -99,11 +116,12 @@ class PagePartie extends StatelessWidget {
                         .push(MaterialPageRoute<void>(builder: (_) => PageReglages(reglages: r))),
                     icon: const Icon(Icons.tune),
                   ),
-                  IconButton(
-                    tooltip: tr('Terminer la partie'),
-                    onPressed: c.occupe ? null : () => _confirmerAbandon(context),
-                    icon: const Icon(Icons.flag),
-                  ),
+                  if (enLigne == null)
+                    IconButton(
+                      tooltip: tr('Terminer la partie'),
+                      onPressed: c.occupe ? null : () => _confirmerAbandon(context),
+                      icon: const Icon(Icons.flag),
+                    ),
                 ],
               ),
               body: SafeArea(
@@ -112,8 +130,8 @@ class PagePartie extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: couleur)),
                   const SizedBox(height: 10),
-                  AffichagePendule(cerveau: cerveau),
-                  if (r.evaluationEcran && cerveau.moteur.installe && !cerveau.partie.game_over)
+                  if (enLigne != null) PendulesLigne(jeu: c.jeu) else AffichagePendule(cerveau: cerveau),
+                  if (r.evaluationEcran && cerveau.moteur.installe && !cerveau.partie.game_over && !cerveau.aidesInterdites && enLigne == null)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: BarreAvantage(centipions: cerveau.leds.evaluationCp),
@@ -128,8 +146,9 @@ class PagePartie extends StatelessWidget {
                       if (cerveau.dernierDe != null) cerveau.dernierDe!,
                       if (cerveau.dernierVers != null) cerveau.dernierVers!,
                       if (r.indicePermis && cerveau.indice != null) ...[cerveau.indice!.de, cerveau.indice!.vers],
+                      if (cerveau.promotionAPoser != null) cerveau.promotionAPoser!.$2,
                     },
-                    retourne: cerveau.mode == ModeJeu.contreMoteur && !cerveau.moteurAvecLesNoirs,
+                    retourne: (cerveau.mode == ModeJeu.contreMoteur || enLigne != null) && !cerveau.moteurAvecLesNoirs,
                     // En démonstration, on joue en touchant le plateau.
                     auToucher: c.demonstration ? (nom) => _toucherDemo(context, nom) : null,
                   ),
@@ -143,6 +162,12 @@ class PagePartie extends StatelessWidget {
                       padding: const EdgeInsets.only(top: 8),
                       child: Text(c.message!, style: const TextStyle(color: Colors.orangeAccent)),
                     ),
+                  if (enLigne != null && c.jeu.message != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(c.jeu.message!, style: const TextStyle(color: Colors.orangeAccent)),
+                    ),
+                  ChoixPromotion(cerveau: cerveau),
                   const SizedBox(height: 10),
                   if (!fini) ...[
                     CommandeVocale(cerveau: cerveau, refus: () => c.refusDictee, jouer: c.jouerDicte),
@@ -155,6 +180,22 @@ class PagePartie extends StatelessWidget {
                       icon: const Icon(Icons.stop),
                       label: const Padding(padding: EdgeInsets.symmetric(vertical: 14), child: Text('STOP')),
                     )
+                  else if (enLigne != null)
+                    Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+                      if (!c.connecte)
+                        FilledButton(onPressed: c.occupe ? null : c.connecter, child: const Text('Reconnecter')),
+                      if (enLigne.enCours && (cerveau.enPause || !c.origineFaite))
+                        OutlinedButton.icon(
+                          onPressed: c.occupe || !c.connecte ? null : c.reprendre,
+                          icon: const Icon(Icons.play_arrow),
+                          label: const Text('Reprendre'),
+                        ),
+                      if (zones > 0)
+                        OutlinedButton(
+                          onPressed: c.occupe ? null : c.zonesVidees,
+                          child: Text('Pièces prises retirées ($zones)'),
+                        ),
+                    ])
                   else
                     Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
                       if (!c.connecte)
@@ -200,6 +241,16 @@ class PagePartie extends StatelessWidget {
                           child: Text('Pièces prises retirées ($zones)'),
                         ),
                     ]),
+                  if (enLigne != null) ...[
+                    const SizedBox(height: 8),
+                    CommandesLigne(
+                      jeu: c.jeu,
+                      apresFermeture: () {
+                        c.quitter();
+                        Navigator.pop(context);
+                      },
+                    ),
+                  ],
                   const SizedBox(height: 12),
                   Text(_feuille(), style: const TextStyle(color: Colors.white70)),
                 ]),
@@ -216,7 +267,8 @@ class PagePartie extends StatelessWidget {
   /// Démonstration : toucher une case de départ, puis choisir le coup ; la pièce simulée est déplacée.
   Future<void> _toucherDemo(BuildContext context, String de) async {
     if (c.occupe || cerveau.enPause || c.tourOrdinateur) return;
-    final coups = cerveau.coupsLegaux().where((x) => x.de == de).toList();
+    final admis = cerveau.coupMainAdmis;
+    final coups = cerveau.coupsLegaux().where((x) => x.de == de && (admis == null || admis(x))).toList();
     if (coups.isEmpty) return;
     final choix = await showModalBottomSheet<CoupLegal>(
       context: context,

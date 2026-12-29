@@ -14,12 +14,16 @@ import '../atelier/liaison.dart';
 import '../atelier/outils_firmware.dart';
 import '../atelier/profil.dart';
 import '../atelier/simulateur.dart';
+import '../lichess/api_lichess.dart';
+import '../lichess/compte_lichess.dart';
+import '../lichess/jeu_lichess.dart';
 
 /// Chef d'orchestre de l'appli Android : réutilise le cerveau de l'atelier Mac
 /// (règles, capteurs, robot, LED) et ajoute la connexion automatique, la mise à
 /// l'origine, la pause, l'annulation et la reprise de partie.
 class Controleur extends ChangeNotifier {
-  Controleur() {
+  /// [dossierPrive] : là où garder l'accès Lichess (hors des sauvegardes du téléphone).
+  Controleur({String? dossierPrive, ApiLichess? api, Duration delaiReprise = const Duration(seconds: 2)}) {
     liaison = Liaison(journal, simulateur);
     executeur = Executeur(liaison, profil, journal);
     cerveau = Cerveau(liaison, executeur, profil, journal, OutilsFirmware(journal));
@@ -31,7 +35,47 @@ class Controleur extends ChangeNotifier {
     liaison.addListener(_surChangement);
     executeur.addListener(_surChangement);
     cerveau.addListener(_surChangement);
+    final compte = CompteLichess(
+        api ?? ApiLichess(), File('${dossierPrive ?? Chemins.atelier.path}/lichess.json'));
+    jeu = JeuLichess(
+      cerveau,
+      compte,
+      fichierPartie: File('${Chemins.atelier.path}/lichess_partie.json'),
+      empechement: () => !connecte
+          ? 'Connecter d\'abord l\'échiquier'
+          : occupe
+              ? 'Patientez, le robot travaille'
+              : null,
+      robotPret: () => connecte && origineFaite,
+      preparer: () async {
+        if (origineFaite) return;
+        try {
+          await _origine();
+        } finally {
+          attente = null;
+          notifyListeners();
+        }
+      },
+      surDebut: () {
+        _moteurAttendu = false;
+        partieEnCours = true;
+        message = null;
+        notifyListeners();
+        // Partie reprise à l'ouverture : le chariot n'a pas forcément été mis à l'origine.
+        if (connecte && !origineFaite && !occupe) unawaited(origine());
+      },
+      surFermeture: () {
+        partieEnCours = false;
+        notifyListeners();
+      },
+      delaiReprise: delaiReprise,
+    );
   }
+
+  /// Le jeu en ligne sur Lichess.
+  late final JeuLichess jeu;
+
+  bool get enLigne => cerveau.mode == ModeJeu.enLigne;
 
   final Journal journal = Journal();
   final SimulateurEsp32 simulateur = SimulateurEsp32();
@@ -73,6 +117,7 @@ class Controleur extends ChangeNotifier {
     journal.demarrer();
     if (bluetooth) await liaison.demarrer();
     notifyListeners();
+    unawaited(jeu.demarrer()); // sans attendre : pas d'Internet ne doit pas retarder l'appli
   }
 
   /// Exécute une action et transforme son échec en message pour le joueur.
@@ -148,8 +193,18 @@ class Controleur extends ChangeNotifier {
     attente = null;
   }
 
+  /// Avant une partie sur place : s'assurer qu'aucune partie Lichess n'attend (pas d'aide de Stockfish).
+  Future<void> _libererLEchiquier() async {
+    if (cerveau.partieEnLigne) await jeu.verifier();
+    if (cerveau.partieEnLigne) {
+      throw StateError('Une partie Lichess est en cours : ouvrir « Jouer en ligne »');
+    }
+    jeu.fermerPartie();
+  }
+
   /// Mode rangement : aimant coupé, chariot ramené aux micro-interrupteurs.
   Future<bool> ranger() => essayer(() async {
+        if (jeu.partieEnCours) throw StateError('Une partie Lichess est en cours');
         if (!connecte) throw StateError('Échiquier non connecté');
         attente = 'Rangement du chariot…';
         notifyListeners();
@@ -174,6 +229,7 @@ class Controleur extends ChangeNotifier {
 
   Future<bool> nouvellePartie({required bool contreOrdinateur, bool joueurBlanc = true, int niveau = 5}) =>
       essayer(() async {
+        await _libererLEchiquier();
         if (contreOrdinateur && !cerveau.moteur.installe) {
           throw StateError('Stockfish n\'est pas installé dans l\'appli');
         }
@@ -189,6 +245,7 @@ class Controleur extends ChangeNotifier {
       });
 
   Future<bool> reprendrePartie() => essayer(() async {
+        await _libererLEchiquier();
         final j = jsonDecode(_fichierPartie.readAsStringSync()) as Map<String, dynamic>;
         if (!origineFaite) await _origine();
         cerveau.arreterPartie();
@@ -239,6 +296,9 @@ class Controleur extends ChangeNotifier {
     if (cerveau.enPause) return 'Partie en pause';
     if (occupe) return 'Patientez, le robot travaille';
     if (tourOrdinateur) return 'Ce n\'est pas votre tour';
+    if (enLigne && (jeu.partie == null || cerveau.traitAuxBlancs != jeu.partie!.jeSuisBlanc)) {
+      return 'Ce n\'est pas votre tour';
+    }
     if (cerveau.miseEnPlaceAFaire) return 'Placez d\'abord les pièces';
     if (cerveau.casesEnEcart.isNotEmpty || cerveau.arriveeNonDetectee.isNotEmpty) {
       return 'Plateau non conforme : ${{...cerveau.casesEnEcart, ...cerveau.arriveeNonDetectee}.join(', ')}';
@@ -295,6 +355,7 @@ class Controleur extends ChangeNotifier {
     cerveau.viderZones();
     _zones.clear();
     _enregistrer();
+    jeu.reessayer();
   }
 
   /// Abandon : la partie s'arrête et n'est plus proposée à la reprise.
@@ -310,6 +371,14 @@ class Controleur extends ChangeNotifier {
 
   /// Quitte l'écran de jeu en gardant la partie pour plus tard.
   void quitter() {
+    // La partie en ligne continue : la pendule de Lichess tourne et le robot reste prêt.
+    if (jeu.partieEnCours) return;
+    if (enLigne) {
+      jeu.fermerPartie();
+      partieEnCours = false;
+      notifyListeners();
+      return;
+    }
     _moteurAttendu = false;
     _enregistrer(); // temps restant à jour
     partieEnCours = false;
@@ -355,7 +424,8 @@ class Controleur extends ChangeNotifier {
   }
 
   void _enregistrer() {
-    if (!partieEnCours) return;
+    // La partie en ligne a son propre fichier : elle n'écrase pas la partie locale à reprendre.
+    if (!partieEnCours || enLigne) return;
     // Partie terminée à la pendule ou par accord : plus rien à reprendre.
     if (cerveau.fin != null) {
       if (_fichierPartie.existsSync()) _fichierPartie.deleteSync();
@@ -391,6 +461,7 @@ class Controleur extends ChangeNotifier {
 
   @override
   void dispose() {
+    jeu.dispose();
     cerveau.dispose();
     liaison.dispose();
     simulateur.dispose();

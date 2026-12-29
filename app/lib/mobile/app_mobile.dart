@@ -30,7 +30,7 @@ class _AppMobileState extends State<AppMobile> {
       final d = await const MethodChannel('echecs/systeme').invokeMapMethod<String, String>('dossiers');
       Chemins.base = d!['fichiers'];
       Moteur.chemin = '${d['natif']}/libstockfish.so';
-      final c = Controleur();
+      final c = Controleur(dossierPrive: d['prive']);
       await c.demarrer(profilParDefaut: await rootBundle.loadString('assets/profil_defaut.json'));
       setState(() => _controleur = c);
       await c.connecter();

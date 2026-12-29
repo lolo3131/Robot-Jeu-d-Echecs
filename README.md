@@ -33,6 +33,8 @@ Projet entièrement fait maison : bois, pièces imprimées en 3D, électronique 
 | [V1.1](../../releases/tag/V1.1) | 24/12/2026 | Commande vocale, trois langues (français, anglais, espagnol) et annonce des coups, dans l'appli Android et l'atelier Mac. Firmware 0.2.19 inchangé. |
 | [V1.0](../../releases/tag/V1.0) | 24/12/2026 | Première version publiée : application Android (`ECHECS.apk`), application d'atelier Mac et firmware ESP32 0.2.19. |
 
+**Sur la branche principale, pas encore dans une release (25/12/2026) :** jeu en ligne sur Lichess, choix de la pièce à la promotion, page « Cerveau du jeu » réorganisée dans l'atelier, échiquier à l'écran en bois.
+
 ## Les grandes parties
 
 | Partie | Rôle | Principaux éléments |

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Text;
 
+import '../commun/bois.dart';
 import '../commun/grille.dart';
 import 'liaison.dart';
 import 'simulateur.dart';
@@ -259,7 +260,7 @@ class _PeintrePlateau extends CustomPainter {
     required this.sim,
     required this.casesRecues,
     required this.caseDepart,
-  });
+  }) : super(repaint: Bois.pret);
 
   final _Vue vue;
   final SimulateurEsp32 sim;
@@ -269,8 +270,6 @@ class _PeintrePlateau extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     const c = Geometrie.cote;
-    final clair = Paint()..color = const Color(0xFFD9D9D9);
-    final fonce = Paint()..color = const Color(0xFF8C8C8C);
     final rangement = Paint()..color = C.surface2;
     final trait = Paint()
       ..color = C.bord
@@ -289,7 +288,7 @@ class _PeintrePlateau extends CustomPainter {
     for (var r = 0; r < 8; r++) {
       for (var f = 0; f < 8; f++) {
         final rect = vue.carre(f * c, r * c, c);
-        canvas.drawRect(rect, (f + r).isEven ? fonce : clair);
+        Bois.peindre(canvas, rect, f, r);
         final i = r * 8 + f;
         final recues = casesRecues;
         if (recues != null) {
@@ -337,8 +336,12 @@ class _PeintrePlateau extends CustomPainter {
     // Pièces.
     for (final p in sim.pieces) {
       final surPlateau = Geometrie.caseEn(p.x, p.y) != null;
-      _texte(canvas, p.glyphe, vue.versPx(p.x, p.y), c * 0.72 * vue.echelle,
-          surPlateau ? Colors.black : C.texte);
+      final taille = c * 0.72 * vue.echelle;
+      if (surPlateau) {
+        Bois.peindrePiece(canvas, p.symbole, vue.versPx(p.x, p.y), taille);
+      } else {
+        _texte(canvas, p.glyphe, vue.versPx(p.x, p.y), taille, C.texte);
+      }
     }
 
     // Chariot et électroaimant (vus par transparence sous le plateau).

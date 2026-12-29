@@ -1,3 +1,5 @@
+import 'dart:io' show File;
+
 import 'package:flutter/material.dart' hide Text;
 import 'package:universal_ble/universal_ble.dart';
 
@@ -25,6 +27,9 @@ import 'simulateur.dart';
 import 'theme_atelier.dart';
 import 'traducteur.dart';
 import '../commun/i18n.dart';
+import '../lichess/api_lichess.dart';
+import '../lichess/compte_lichess.dart';
+import '../lichess/jeu_lichess.dart';
 
 /// Appli Mac d'atelier : construction et débogage de l'échiquier ECHECS.
 class AtelierApp extends StatefulWidget {
@@ -48,6 +53,17 @@ class _AtelierAppState extends State<AtelierApp> {
   late final Montage montage = Montage(liaison, executeur, profil, capteurs, cerveau, journal);
   late final TraducteurChessLink traducteur = TraducteurChessLink(liaison, cerveau, executeur, journal);
   late final LedsAtelier leds = LedsAtelier(liaison, cerveau);
+  late final JeuLichess jeuLichess = JeuLichess(
+    cerveau,
+    CompteLichess(ApiLichess(), File('${Chemins.maison}/Library/Application Support/fr.laurent.echecs/lichess.json')),
+    fichierPartie: File('${Chemins.atelier.path}/lichess_partie.json'),
+    empechement: () => !(liaison.etat == EtatLiaison.connecte && liaison.uartDisponible)
+        ? 'Connecter d\'abord l\'échiquier'
+        : executeur.enCours
+            ? 'Patientez, le robot travaille'
+            : null,
+    robotPret: () => liaison.etat == EtatLiaison.connecte && liaison.uartDisponible,
+  );
   late final Pilote pilote = Pilote(liaison, journal, outils, disposition)
     ..executeur = executeur
     ..leds = leds
@@ -76,12 +92,14 @@ class _AtelierAppState extends State<AtelierApp> {
     };
     liaison.demarrer();
     pilote.demarrer();
+    jeuLichess.demarrer();
   }
 
   @override
   void dispose() {
     pilote.dispose();
     leds.dispose();
+    jeuLichess.dispose();
     cerveau.dispose();
     essai.dispose();
     traducteur.dispose();
@@ -117,7 +135,8 @@ class _AtelierAppState extends State<AtelierApp> {
           capteurs: capteurs,
           montage: montage,
           traducteur: traducteur,
-          leds: leds),
+          leds: leds,
+          jeuLichess: jeuLichess),
     ));
   }
 }
@@ -138,6 +157,7 @@ class PageAtelier extends StatelessWidget {
     required this.montage,
     required this.traducteur,
     required this.leds,
+    required this.jeuLichess,
   });
 
   final Liaison liaison;
@@ -153,6 +173,7 @@ class PageAtelier extends StatelessWidget {
   final Montage montage;
   final TraducteurChessLink traducteur;
   final LedsAtelier leds;
+  final JeuLichess jeuLichess;
 
   Widget _module(int m) => switch (m) {
         1 => PanneauSimule(liaison: liaison),
@@ -160,7 +181,7 @@ class PageAtelier extends StatelessWidget {
         3 => PanneauMouvement(
             liaison: liaison, executeur: executeur, profil: profil, cerveau: cerveau, essai: essai),
         4 => PanneauAimant(liaison: liaison, executeur: executeur, profil: profil),
-        5 => PanneauCerveau(cerveau: cerveau, liaison: liaison, executeur: executeur),
+        5 => PanneauCerveau(cerveau: cerveau, liaison: liaison, executeur: executeur, jeu: jeuLichess),
         6 => PanneauCases(capteurs: capteurs, liaison: liaison),
         7 => PanneauMontage(montage: montage, executeur: executeur),
         8 => PanneauContacts(liaison: liaison),

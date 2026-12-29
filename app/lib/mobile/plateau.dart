@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' hide Text;
+import '../commun/bois.dart';
 import '../commun/i18n.dart';
 
 /// Échiquier affiché sur le téléphone, a1 en bas à gauche (retournable).
@@ -31,8 +32,6 @@ class Plateau extends StatelessWidget {
   final Set<String> etiquettes;
   final void Function(String nomCase)? auToucher;
 
-  static const _glyphes = {'K': '♚', 'Q': '♛', 'R': '♜', 'B': '♝', 'N': '♞', 'P': '♟'};
-
   @override
   Widget build(BuildContext context) => AspectRatio(
         aspectRatio: 1,
@@ -48,33 +47,34 @@ class Plateau extends StatelessWidget {
   Widget _case(int f, int r, double cote) {
     final nom = '${'abcdefgh'[f]}${r + 1}';
     final piece = pieces[nom];
-    var fond = (f + r).isOdd ? const Color(0xFFD9B98C) : const Color(0xFF8A5A3B);
-    if (reperes.contains(nom)) fond = Color.alphaBlend(const Color(0x88FFD54F), fond);
-    if (alertes.contains(nom)) fond = const Color(0xFFC62828);
+    // Teinte posée sur le bois : alerte, sinon dernier coup.
+    final teinte = alertes.contains(nom)
+        ? const Color(0xFFC62828)
+        : reperes.contains(nom)
+            ? const Color(0x99FFD54F)
+            : null;
     return GestureDetector(
       onTap: auToucher == null ? null : () => auToucher!(nom),
-      child: Container(
-        width: cote,
-        height: cote,
-        color: fond,
-        alignment: Alignment.center,
-        child: piece != null
-            ? Text(
-                // U+FE0E : glyphe texte, pas l'emoji.
-                '${_glyphes[piece.toUpperCase()]}\uFE0E',
-                style: TextStyle(
-                  fontSize: cote * 0.74,
-                  height: 1,
-                  color: piece == piece.toUpperCase() ? Colors.white : Colors.black,
-                  shadows: const [Shadow(blurRadius: 3, color: Colors.black54)],
-                ),
-              )
-            : occupees.contains(nom)
-                ? Icon(Icons.circle, size: cote * 0.5, color: Colors.lightGreenAccent)
-                : etiquettes.contains(nom)
-                    ? Text(nom,
-                        style: TextStyle(color: Colors.white, fontSize: cote * 0.36, fontWeight: FontWeight.bold))
-                    : null,
+      child: CustomPaint(
+        painter: PeintreCase(f, r, teinte, piece),
+        child: SizedBox(
+          width: cote,
+          height: cote,
+          child: Center(
+            child: piece != null
+              ? null
+              : occupees.contains(nom)
+                  ? Icon(Icons.circle, size: cote * 0.5, color: Colors.lightGreenAccent)
+                  : etiquettes.contains(nom)
+                      ? Text(nom,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: cote * 0.36,
+                            fontWeight: FontWeight.bold,
+                            shadows: const [Shadow(blurRadius: 4, color: Colors.black)]))
+                      : null,
+          ),
+        ),
       ),
     );
   }

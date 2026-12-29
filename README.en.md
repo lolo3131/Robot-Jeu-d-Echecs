@@ -33,6 +33,8 @@ Entirely homemade: wood, 3D-printed parts, electronics built around an ESP32, fi
 | [V1.1](../../releases/tag/V1.1) | December 24, 2026 | Voice commands, three languages (French, English, Spanish) and spoken moves, in the Android app and the Mac workshop app. Firmware 0.2.19 unchanged. |
 | [V1.0](../../releases/tag/V1.0) | December 24, 2026 | First published version: Android app (`ECHECS.apk`), Mac workshop app and ESP32 firmware 0.2.19. |
 
+**On the main branch, not yet in a release (December 25, 2026):** online play on Lichess, choice of promotion piece, reorganized “game brain” page in the workshop app, wooden on-screen board.
+
 ## Main parts
 
 | Part | Role | Main elements |

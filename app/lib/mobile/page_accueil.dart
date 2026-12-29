@@ -4,6 +4,7 @@ import 'package:flutter/material.dart' hide Text;
 
 import 'controleur.dart';
 import 'page_entretien.dart';
+import 'page_lichess.dart';
 import 'page_partie.dart';
 import 'page_reglages.dart';
 import '../commun/i18n.dart';
@@ -58,11 +59,12 @@ class _PageAccueilState extends State<PageAccueil> {
         backgroundColor: Colors.black,
         body: SafeArea(
           child: ListenableBuilder(
-            listenable: c,
+            listenable: Listenable.merge([c, c.jeu]),
             builder: (context, _) {
+              final enLigne = c.jeu.partieEnCours;
               final moteur = c.cerveau.moteur.installe;
               final ordinateur = contreOrdinateur && moteur;
-              final pret = c.connecte && !c.occupe;
+              final pret = c.connecte && !c.occupe && !enLigne;
               return ListView(
                 padding: const EdgeInsets.all(24),
                 children: [
@@ -161,6 +163,9 @@ class _PageAccueilState extends State<PageAccueil> {
                     ),
                   ),
                   const SizedBox(height: 10),
+                  if (enLigne)
+                    const Text('Une partie Lichess est en cours.',
+                        textAlign: TextAlign.center, style: TextStyle(color: Colors.orangeAccent)),
                   FilledButton.icon(
                     onPressed: pret
                         ? () => _jouer(() => c.nouvellePartie(
@@ -172,6 +177,15 @@ class _PageAccueilState extends State<PageAccueil> {
                     label: const Padding(
                         padding: EdgeInsets.symmetric(vertical: 14),
                         child: Text('Nouvelle partie', style: TextStyle(fontSize: 18))),
+                  ),
+                  const SizedBox(height: 10),
+                  FilledButton.tonalIcon(
+                    onPressed: () => Navigator.of(context)
+                        .push(MaterialPageRoute<void>(builder: (_) => PageLichess(controleur: c))),
+                    icon: const Icon(Icons.public),
+                    label: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 14),
+                        child: Text('Jouer en ligne (Lichess)', style: TextStyle(fontSize: 18))),
                   ),
                   const SizedBox(height: 10),
                   OutlinedButton.icon(

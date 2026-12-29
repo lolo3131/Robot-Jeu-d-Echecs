@@ -242,6 +242,11 @@ class LedsJeu {
 
   /// Lance l'analyse de la position si elle a changé (une seule à la fois, jamais pendant la réflexion du moteur).
   void _evaluerSiBesoin() {
+    if (cerveau.aidesInterdites) {
+      evaluationCp = null;
+      _fenEvaluee = null;
+      return;
+    }
     if (!(_r.evaluationLeds || _r.evaluationEcran) || _evaluationEnCours || !cerveau.moteur.installe) return;
     if (cerveau.partie.game_over) return;
     final fen = cerveau.fen;
@@ -249,7 +254,7 @@ class LedsJeu {
     _evaluationEnCours = true;
     cerveau.moteur.evaluation(fen).then((cp) {
       _fenEvaluee = fen;
-      if (actif && cerveau.fen == fen) evaluationCp = cp;
+      if (actif && cerveau.fen == fen && !cerveau.aidesInterdites) evaluationCp = cp;
     }).catchError((Object e) {
       _fenEvaluee = fen; // pas de nouvelle tentative sur la même position
       cerveau.journal.erreur('Évaluation Stockfish : $e');

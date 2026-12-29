@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../commun/bois.dart';
+
 /// Petit échiquier tactile, vu des blancs (a1 en bas à gauche, rangée 8 en haut).
 /// Un appui sur une case appelle [surCase] (colonne 0..7, rangée 0..7).
 /// [chariot] = position du chariot en cases (colonne, rangée, fractionnaires), null si inconnue.
@@ -48,7 +50,7 @@ class EchiquierTactile extends StatelessWidget {
 }
 
 class _Peintre extends CustomPainter {
-  _Peintre(this.cible, this.chariot);
+  _Peintre(this.cible, this.chariot) : super(repaint: Bois.pret);
 
   final (int, int)? cible;
   final (double, double)? chariot;
@@ -56,13 +58,9 @@ class _Peintre extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final cote = size.width / 8;
-    final clair = Paint()..color = const Color(0xFFE8D5B0);
-    final fonce = Paint()..color = const Color(0xFFA67B5B);
     for (var f = 0; f < 8; f++) {
       for (var r = 0; r < 8; r++) {
-        // a1 est une case foncée.
-        final p = (f + r) % 2 == 0 ? fonce : clair;
-        canvas.drawRect(Rect.fromLTWH(f * cote, (7 - r) * cote, cote, cote), p);
+        Bois.peindre(canvas, Rect.fromLTWH(f * cote, (7 - r) * cote, cote, cote), f, r);
       }
     }
     final cb = cible;
